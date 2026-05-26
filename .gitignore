@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environment
+venv/
+.venv/
+env/
+ENV/
+
+# Environment variables (секреты!)
+.env
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Pytest
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Alembic (версии миграций коммитим, кэш — нет)
+alembic/__pycache__/
+
+# Logs
+*.log
+
+# Jupyter
+.ipynb_checkpoints/

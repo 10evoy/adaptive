@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block title %}Темы — Adaptive Learning{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h4 class="mb-0"><i class="bi bi-diagram-3"></i> Темы</h4>
+  <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addTopicModal">
+    <i class="bi bi-plus-lg"></i> Добавить тему
+  </button>
+</div>
+
+{% if topics %}
+<div class="row g-3">
+  {% for topic in topics %}
+  <div class="col-md-6">
+    <div class="card p-3">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <h6 class="mb-1">{{ topic.name }}</h6>
+          <span class="badge bg-info text-dark">{{ topic.grade }} класс</span>
+          <span class="badge bg-secondary">Порядок: {{ topic.order_index }}</span>
+        </div>
+        <div class="text-muted small">#{{ topic.id }}</div>
+      </div>
+      {% if topic.description %}
+      <p class="text-muted small mt-2 mb-1">{{ topic.description }}</p>
+      {% endif %}
+      {% if topic.prerequisite_ids %}
+      <div class="mt-1">
+        <span class="text-muted small">Предпосылки: </span>
+        {% for pid in topic.prerequisite_ids %}
+        <span class="badge bg-light text-dark border">ID {{ pid }}</span>
+        {% endfor %}
+      </div>
+      {% endif %}
+      <div class="mt-2">
+        <a href="/ui/tasks?topic_id={{ topic.id }}" class="btn btn-sm btn-outline-primary py-0">
+          <i class="bi bi-list-task"></i> Задачи
+        </a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="card p-5 text-center text-muted">
+  <i class="bi bi-diagram-3 fs-1 mb-2"></i>
+  <p>Нет тем. Добавьте первую!</p>
+</div>
+{% endif %}
+
+<!-- Модальное окно: добавить тему -->
+<div class="modal fade" id="addTopicModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <form method="post" action="/ui/topics">
+        <div class="modal-header">
+          <h5 class="modal-title">Новая тема</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-2">
+            <label class="form-label small">Название <span class="text-danger">*</span></label>
+            <input type="text" name="name" class="form-control form-control-sm" required
+                   placeholder="Комбинаторика">
+          </div>
+          <div class="mb-2">
+            <label class="form-label small">Описание</label>
+            <textarea name="description" class="form-control form-control-sm" rows="2"
+                      placeholder="Перестановки, сочетания, размещения"></textarea>
+          </div>
+          <div class="row g-2">
+            <div class="col-4">
+              <label class="form-label small">Класс <span class="text-danger">*</span></label>
+              <select name="grade" class="form-select form-select-sm" required>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+              </select>
+            </div>
+            <div class="col-4">
+              <label class="form-label small">Порядок</label>
+              <input type="number" name="order_index" class="form-control form-control-sm"
+                     value="0" min="0">
+            </div>
+          </div>
+          <div class="mt-2">
+            <label class="form-label small">Предпосылки (ID через запятую)</label>
+            <input type="text" name="prerequisite_ids" class="form-control form-control-sm"
+                   placeholder="1, 2, 3">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Отмена</button>
+          <button type="submit" class="btn btn-primary btn-sm">Создать</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

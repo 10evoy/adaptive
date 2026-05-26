@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}Подбор задач — Adaptive Learning{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb" class="mb-3">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/ui/students">Ученики</a></li>
+    <li class="breadcrumb-item"><a href="/ui/students/{{ student.id }}">
+      {{ student.first_name or '' }} {{ student.last_name or student.anon_hash[:8] }}
+    </a></li>
+    <li class="breadcrumb-item active">Подбор задач</li>
+  </ol>
+</nav>
+
+<div class="row g-3">
+  <div class="col-md-4">
+    <div class="card p-3 mb-3">
+      <h6 class="mb-3"><i class="bi bi-person-circle"></i> Ученик</h6>
+      <dl class="row small mb-0">
+        <dt class="col-5 text-muted">Имя</dt>
+        <dd class="col-7">{{ student.first_name or '—' }} {{ student.last_name or '' }}</dd>
+        <dt class="col-5 text-muted">Класс</dt>
+        <dd class="col-7">{{ student.grade or '—' }}</dd>
+        <dt class="col-5 text-muted">Группа</dt>
+        <dd class="col-7">
+          <span class="badge {% if student.group == 'A' %}bg-primary{% else %}bg-secondary{% endif %}">
+            {{ student.group }}
+          </span>
+        </dd>
+      </dl>
+      <hr>
+      <form method="get" action="/ui/generate/{{ student.id }}">
+        <label class="form-label small">Количество задач</label>
+        <div class="input-group input-group-sm mb-2">
+          <input type="number" name="count" class="form-control" value="{{ count }}" min="1" max="20">
+          <button type="submit" class="btn btn-success">
+            <i class="bi bi-lightning"></i> Подобрать
+          </button>
+        </div>
+      </form>
+    </div>
+
+    {% if result %}
+    <div class="card p-3">
+      <h6 class="mb-2"><i class="bi bi-diagram-3"></i> Выбранная тема</h6>
+      <div class="fw-semibold">{{ result.topic_name }}</div>
+      <div class="text-muted small">ID: {{ result.topic_id }}</div>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="col-md-8">
+    {% if result %}
+    <div class="alert alert-info py-2 mb-3">
+      <i class="bi bi-info-circle"></i> {{ result.message }}
+    </div>
+
+    {% for task in result.tasks %}
+    <div class="card p-3 mb-2">
+      <div class="d-flex justify-content-between align-items-start mb-2">
+        <span class="text-muted small">#{{ task.id }}</span>
+        <div>
+          {% if task.difficulty %}
+          <span class="badge bg-secondary">Сложность: {{ task.difficulty }}/5</span>
+          {% endif %}
+          {% for skill in (task.skills or [])[:2] %}
+          <span class="badge bg-light text-dark border small">{{ skill[:25] }}</span>
+          {% endfor %}
+        </div>
+      </div>
+      <p class="mb-2">{{ task.text }}</p>
+      {% if task.answer %}
+      <details>
+        <summary class="small text-muted">Показать ответ</summary>
+        <div class="alert alert-success py-1 mt-1 small">{{ task.answer }}</div>
+      </details>
+      {% endif %}
+
+      <!-- Форма ответа ученика -->
+      <hr class="my-2">
+      <form method="post" action="/ui/students/{{ student.id }}/answer">
+        <input type="hidden" name="task_id" value="{{ task.id }}">
+        <div class="input-group input-group-sm">
+          <input type="text" name="answer_text" class="form-control"
+                 placeholder="Ответ ученика..." required>
+          <button type="submit" class="btn btn-primary">
+            <i class="bi bi-send"></i> Отправить
+          </button>
+        </div>
+      </form>
+    </div>
+    {% endfor %}
+
+    {% elif error %}
+    <div class="alert alert-warning">
+      <i class="bi bi-exclamation-triangle"></i> {{ error }}
+    </div>
+    {% else %}
+    <div class="card p-5 text-center text-muted">
+      <i class="bi bi-lightning fs-1 mb-2"></i>
+      <p>Нажмите «Подобрать», чтобы получить адаптивные задачи для ученика.</p>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

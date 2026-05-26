@@ -1,0 +1,442 @@
+Latest updates: hps://dl.acm.org/doi/10.1145/3746469.3746478
+RESEARCH-ARTICLE
+Design and implementation of AI-driven adaptive learning platform
+JIAWEI TONG
+JIAJIA CHEN, Wenzhou-Kean University, Wenzhou, Zhejiang, China
+WEI HE
+JIA LU, Wenzhou-Kean University, Wenzhou, Zhejiang, China
+Open Access Support provided by:
+Wenzhou-Kean University
+PDF Download
+3746469.3746478.pdf
+16 March 2026
+Total Citations: 0
+Total Downloads: 674
+Published: 04 September 2025
+Citation in BibTeX format
+EDCS 2025: The 2nd Guangdong-Hong
+Kong-Macao Greater Bay Area Education
+Digitalization and Computer Science
+International Conference
+April 18 - 20, 2025
+Shenzhen, China
+EDCS '25: Proceedings of the 2nd Guangdong-Hong Kong-Macao Greater Bay Area Education Digitalization and Computer Science International Conference (April 2025)
+hps://doi.org/10.1145/3746469.3746478
+ISBN: 9798400713811
+.
+Design and implementation of AI-driven adaptive learning
+platform
+Jiawei Tong
+Design College
+Jinhua University of Vocational Technology
+Jinhua, Zhejiang, China
+tongjw0118@gmail.com
+Jiajia Chen
+College of Education
+Wenzhou-Kean University
+Wenzhou, Zhejiang, China
+tongjiaw@kean.edu
+Wei He
+Design College
+Jinhua University of Vocational Technology
+Jinhua, Zhejiang, China
+WeiHe55661@163.com
+Jia Lu∗
+College of Education
+Wenzhou-Kean University
+Wenzhou, Zhejiang, China
+luj2@kean.edu
+Abstract
+This paper focuses on the development and implementation of an
+adaptive learning system based on artificial intelligence, studying
+how to implement real-time data analysis to gain insight into learners’ behaviors and data content, timely adjust learning resources
+and learning path implementation planning, and implement a learning guidance system tailored to students’ personalized needs. With
+the help of demand mining, system architecture, learning user
+model shaping and personalized recommendation technology, the
+system can provide personalized learning plans based on students’
+knowledge mastery, interest preferences and learning progress. The
+test results show that the platform significantly improves students’
+academic performance and learning efficiency, especially in the discussion between mathematics and English subjects. The students’
+academic performance increased by 12.3 points and 10.5 points
+respectively, and the performance improvement was obvious. The
+adaptive learning platform using artificial intelligence technology
+has shown great application value in personalized teaching and
+instant feedback.
+CCS Concepts
+• Applied computing → Education; Computer-assisted instruction.
+Keywords
+adaptive learning platform, personalized recommendation, AI technology, learning path adjustment
+ACM Reference Format:
+Jiawei Tong, Jiajia Chen, Wei He, and Jia Lu. 2025. Design and implementation of AI-driven adaptive learning platform. In The 2nd Guangdong-Hong
+Kong-Macao Greater Bay Area Education Digitalization and Computer Science
+∗Corresponding author.
+This work is licensed under a Creative Commons Attribution International 4.0 License.
+EDCS 2025, Shenzhen, China
+© 2025 Copyright held by the owner/author(s).
+ACM ISBN 979-8-4007-1381-1/2025/04
+https://doi.org/10.1145/3746469.3746478
+International Conference (EDCS 2025), April 18–20, 2025, Shenzhen, China.
+ACM, New York, NY, USA, 5 pages. https://doi.org/10.1145/3746469.3746478
+1 Introduction
+The rapid advancement of information technology has catalyzed
+major changes in all aspects. Education is one of the aspects most
+affected by this development. Artificial intelligence (AI) has been
+integrated into the educational environment to become the core
+driving force of innovation, changing the delivery and personalization style of educational content. AI-driven adaptive learning
+systems are currently critical for optimizing the learning process,
+improving educational equity, and meeting diverse learning needs
+with personalized education plans. This article focuses on the development and implementation of adaptive learning systems that use
+AI to improve learning efficiency and effectiveness.The literature
+reveals the impact and potential of AI on education. Yekollu et
+al. [1]
+(2024) improved the educational landscape with AI-driven
+personalized learning methods. These paths can adaptively match
+individual learner profiles. Luo and Hsiao-Chin[2]
+(2023) analyzed
+that AI-driven adaptive learning platforms have greatly improved
+student performance in Chinese classrooms. Demartini et al. [3]
+(2024) provide empirical results of AI-driven improvements in adaptive learning systems with detailed case studies.
+In addition, Ezzaim et al. [4]
+(2024) systematically combed how
+AI can detect different learning styles to achieve a highly customized
+educational experience. Gligorea et al. [5]
+(2023) comprehensively
+reviewed the literature on the role of AI in adaptive e-learning
+systems. Strielkowski et al. [6]
+(2024) observed the sustainability of
+educational transformation caused by AI-driven adaptive learning,
+while Sarnato et al. [7]
+(2024) explored the technical evolution path
+from traditional e-learning to complex AI-driven systems.
+At the practical level, Bharathi et al. [8]
+(2024) explored how
+AI-driven adaptive learning can improve business intelligence simulation games and thus integrate education with actual business
+capabilities. Rane et al. [9]
+(2023) looked at the prospects of education from the perspective of Education 4.0 and 5.0, using AI to
+create personalized and adaptive learning spaces. Finally, Isaeva
+et al. [10]
+(2025) explored the significance of emerging computer
+technologies in enhancing the learning effect of adaptive platforms.
+46
+EDCS 2025, April 18–20, 2025, Shenzhen, China Jiawei Tong et al.
+Figure 1: Overall system architecture
+2 AI-driven adaptive learning platform design.
+2.1 Overall system architecture
+As shown in Figure 1, the core part of this system is the adaptive
+intelligent core module. This factor plays a core role in designing a unique learning path for students. This device consists of
+two main modules: intelligent adaptive navigation and learning resource recommendation system implementation, using an adaptive
+navigation mechanism that dynamically adjusts the content display sequence to customize and optimize the learning process. The
+decision-making process is driven by multiple factors, including the
+learner’s level of knowledge understanding, preference orientation
+and specific progress of learning progress at the current learning
+stage. Combined with the learner’s personal information and learning goals, the recommendation system achieves accurate matching
+of specific learning resources, involving academic articles, film and
+television products and practical exercises. This system implements
+an independent storage plan for the information of a single learner,
+covering behavioral display, tendency and progress stage. The
+system implements detailed adjustment and adaptation plans for
+learning content based on the adopted data. The goal model forms
+a coordinated progress pattern with the learner’s educational goals.
+In the content screening mechanism, this system prioritizes the
+content that supports the established goals. The domain model accurately defines the structural layout of the learning materials and
+their content composition. The teaching implementation should
+match the course requirements. The analytical model manages the
+implementation path in the process of delivering learning materials
+to learners. The interactive interface and operating experience are
+customized and optimized according to the specific needs of learners. Educators play a key role in the system by providing teaching
+content and guiding the learning process.
+2.2 Construction of learner model
+The technological progress of the adaptive learning platform is
+inseparable from the precise construction of the learner model. The
+goal of this model is to comprehensively collect and integrate the
+learner’s behavioral information, learning history, preference tendencies and learning characteristics, and to build a personalized
+student image analysis map, which lays a data foundation for the
+personalized recommendation of subsequent learning content and
+path adjustment. The fundamental of model construction lies in
+the in-depth mining of the learner’s basic information and learning
+experience. The data is stored and analyzed in the background of
+the system server . This technology is used to make a preliminary
+classification of learners. Based on this situational analysis, according to the data set generated by the interaction between the
+learning subject and the teaching platform, collaborative filtering
+and clustering algorithms are implemented to deeply analyze the
+data, and dynamic tracking of learner feature evolution analysis is
+implemented. The update mechanism of the learner model can be
+clearly explained by this formula:
+
++1
+
+=
+
++ (1 − )
+
+
+(1)
+Among them, in time series t, the model that learner i relies on
+is defined as
+
+the learner feedback at time t, with  as a quantification tool and  as a smoothing adjustment parameter to calibrate
+the weights of historical data and the latest feedback data. With the
+help of this model, the system can achieve continuous tracking and
+adjustment of learner portraits, and realize personalized customization of learning content and learning paths and the forward-looking
+timeliness.
+
+
+.
+2.3 Design and implementation of personalized
+recommendation algorithm
+In order to achieve customized content matching, the platform
+needs to perform corresponding calculations and analyses based on
+the learner’s behavior data and the similarity between the learner
+and other learners. In the recommendation system technology,
+collaborative filtering, content recommendation and hybrid recommendation algorithms constitute the mainstream framework
+of recommendation technology. Within the scope of collaborative
+recommendation technology, this system uses user-driven collaborative filtering technology for recommendation. This recommendation system uses similarity analysis technology to achieve learning
+resource recommendations for different users. In the field of similarity calculation, the cosine similarity formula is a commonly
+adopted calculation model, as shown below:
+(, ) =
+Í
+=1
+, · ,
+qÍ
+=1
+
+2
+, ·
+qÍ
+=1
+
+2
+,
+(2)
+Among them, (, )represents the similarity between user u
+and user v, ,and ,are the ratings of user u and user v on item
+i , respectively . Based on the calculated similarity, the platform
+can recommend other learning materials similar to their interests
+to users.
+2.4 Dynamic Adjustment Mechanism of
+Adaptive Learning Path
+The adaptive learning path dynamic adjustment mechanism that
+monitors the learning process and behavior data in real time is
+implemented, and the difficulty and arrangement gradient of the
+learning tasks are adjusted in time to ensure that the learning subject is exposed to the most suitable educational content within the
+appropriate time window. The implementation of this mechanism
+is based on the close cooperation of the learner model, recommendation algorithm and feedback system, and has the ability to
+implement dynamic feedback on students’ real-time behavior performance. In the implementation stage, the learner’s mastery level
+47
+Design and implementation of AI-driven adaptive learning platform EDCS 2025, April 18–20, 2025, Shenzhen, China
+of knowledge points and real-time evaluation of learning progress
+are combined to achieve dynamic optimization of the learning path.
+The learner’s mastery level is evaluated using this formula:
+ =
+Í
+=1
+,
+
+(3)
+Among them, the learning mastery level corresponding to time t
+is used  as its measurement result. The learner’s mastery level of
+the i - th learning task can be examined. The value of n defines the
+overall scale of the learning task set. According to the quantitative
+analysis results of the mastery level, this system can realize the
+flexible and dynamic adjustment of the learning path. There are
+obvious defects in the mastery of task operation skills. The system
+adopts an intelligent screening strategy to give priority to the relevant exercises or review materials. In terms of the level analysis of
+excellent task execution skills, this strategy can quickly achieve the
+transition to more difficult knowledge content. The dynamic adjustment mechanism must be connected with the learner’s evaluation
+and feedback system, and pursue an intelligent path to achieve
+instant adaptive adjustment. When tracking learning results, if the
+learner shows slow learning progress or the test score does not
+meet the standard, this platform will continuously update and push
+additional review materials and simple tasks. This strategy can
+guide learners to move towards higher-level learning goals.
+2.5 Intelligent Feedback and Evaluation
+Mechanism Design
+One of the core functions of the adaptive learning platform is the
+intelligent feedback and evaluation mechanism. This plan aims to
+carefully track learners’ real-time learning results, and implement
+targeted feedback based on learners’ learning progress, knowledge
+mastery level and learning behavior characteristics. This system
+is based on in-depth mining of learning participants’ interactive
+data, effectively identifying learners’ weaknesses in knowledge
+mastery, and optimizing learning content and difficulty gradients
+in real time to ensure the continuity of the teaching process and the
+effectiveness of teaching results. In the initial stage of the evaluation
+system, key indicators such as learners’ answer accuracy, learning
+time, and review frequency are carefully tracked to evaluate their
+knowledge mastery level. The formula can be used to evaluate
+learners’ knowledge mastery:
+ =
+Í
+=1
+
+, ·
+
+Í
+=1
+(4)
+Among them, the knowledge mastery at time t is measured based
+on t, t is the measure of the learner’s correctness of the i-th task
+at time t, in the task weight distribution model, the parameter
+is used as a weight indicator, reflecting the weight distribution
+ratio of each task, and the n value defines the overall scale of the
+learning task set. This formula is adopted. This system scientifically
+calculates the learner’s overall mastery ability based on the learner’s
+task accuracy and task difficulty coefficient.
+2.6 Platform User Interface Design and
+Interactive Experience
+In the field of interface interaction design, real-time interactive
+feedback is the core element to optimize the user experience. This
+Figure 2: Platform user interface design
+platform outputs feedback data in real time based on learners’ operations and behaviors, implements progressive prompts and graphical
+data display methods, and guides learners to self-examine and analyze their learning progress and academic achievements. This
+process can be optimized by quantitatively analyzing the response
+delay and feedback effectiveness of various operations in interface interaction. This formula aims to quantitatively analyze the
+response time of interface interaction to evaluate its efficiency:
+ =
+Í
+=1
+
+
+(5)
+Among them, the average interface response time is represented by , which
+is a term for measuring the response time of
+the i - th operation, and the n parameter reflects the operation
+frequency of the operation. This formula is adopted. In the system
+design stage, this platform can optimize and upgrade the interface
+response time. This system realizes automatic size adjustment and
+matching for learners’ devices (mobile terminals, PC terminals) and
+display screen sizes, and realizes seamless interaction experience
+across devices. See Figure 2 for details:
+3 System testing and optimization
+3.1 Test Prerequisites
+In order to conduct an empirical analysis of the actual application performance of the AI-driven adaptive learning platform, 300
+learners were included in the list of participants for the system
+test, including students from primary school, junior high school
+and high school. The test samples showed certain differences in
+gender composition, age distribution, education level and subject
+background. Table 1 provides a detailed description of the specific
+options:
+Student background: Among the 300 students, 150 are from cities
+and 150 are from rural areas, aged between 8 and 18 years old. The
+subject areas involved are mathematics, English, natural sciences
+and history, ensuring the platform’s adaptability to the teaching
+needs of various subjects. Task difficulty setting: In order to implement a comprehensive blueprint for the test, a phased difficulty
+48
+EDCS 2025, April 18–20, 2025, Shenzhen, China Jiawei Tong et al.
+Table 1: Test prerequisite data
+Stage City
+school
+population
+Rural
+school
+population
+Number of
+excellent
+groups
+Medium
+group size
+Number of
+people in
+the basic
+group
+Number of
+math tasks
+Number of
+English
+tasks
+Number of
+scientific
+missions
+Number of
+historical
+tasks
+primary
+school
+50 50 30 40 30 5 5 4 4
+junior high
+school
+50 50 30 40 30 6 6 5 5
+high
+school
+50 50 30 40 30 7 7 6 6
+Table 2: Test results analysis
+discipline Average initial score Average final score Average improvement score
+math 72.8 85.1 12.3
+English 68.4 78.9 10.5
+science 74.2 80.6 6.4
+history 70.1 75.3 5.2
+classification of learning tasks was implemented based on discussions at different educational stages and subject categories. Three
+levels of homework content were divided within each subject system: reaching an intermediate ability level, with a comprehensive
+grasp of core knowledge, and a high-level stage. The difficulty level
+of specific tasks is designed according to the established framework
+of the syllabus, achieving comprehensive and in-depth coverage
+and mastery of 90% of the basic academic fields.
+All students participating in the test receive education in a
+uniform environment of standardized teaching equipment. This
+equipment series consists of desktop computers and portable smart
+phones. This platform is designed to ensure compatibility with the
+performance of various devices. This system has technical support
+for high concurrent requests. This system has the ability to process
+and interact with 5,000 people online. When the user group is large,
+it is necessary to ensure that the system runs without lag or delay.
+3.2 Test results analysis
+The results show that after four weeks of academic training, the
+academic performance of participating students in mathematics and
+English subjects has significantly improved. Taking the evolution
+data of comprehensive subject scores as the baseline, according to
+the test data, students’ mathematics scores have increased by an
+average of 12.3 points, and the average English score has increased
+by 10.5 percentage points. Table 2 records the relevant data in
+detail:
+During the evaluation phase, the completion of the learning
+tasks of the two subjects of mathematics and English was analyzed.
+The results showed that the average time required for the student
+group was three hours and twenty minutes. Compared with the
+traditional teaching model, this model saves about 18% of time.
+The personalized recommendation system can flexibly optimize
+the learning path based on the actual performance of students at
+each learning stage. This strategy enables students to continuously
+accept challenges at their cognitive level, effectively reduces the
+proportion of information redundancy, and achieves efficient operation of the learning process. The results of the empirical analysis
+revealed that the timeliness of the feedback mechanism has been
+verified. 98% of the students showed that 35% of the students experienced that they were able to receive timely and efficient learning
+suggestions and resources during the learning process. According to the feedback data, about 85% of the students had a clear
+grasp of their own knowledge deficiencies after completing the
+learning tasks, and could implement targeted review and ability
+improvement paths.
+4 Conclusion
+By adopting exclusive learning routes, dynamically changing learning materials and an intelligent feedback system, this system fully
+caters to the personalized needs of different learners and greatly
+improves learning effectiveness and efficiency. Test results show
+that when this platform is applied in multiple disciplines, students’
+academic achievements and learning efficiency have increased significantly. At present, there is room for expansion in the optimization of the platform. The pace of scientific and technological
+progress has accelerated, and research on data analysis technology
+has continued to improve.
+References
+[1] Yekollu RK, Bhimraj Ghuge T, Sunil Biradar S, et al. AI-driven personalized
+learning paths: Enhancing education through adaptive systems[C]//International
+Conference on Smart data intelligence. Singapore: Springer Nature Singapore,
+2024: 507-517.
+[2] Luo QZ, Hsiao-Chin L Y. The influence of AI-powered adaptive learning platforms
+on student performance in Chinese classrooms[J]. Journal of Education, 2023,
+6(3): 1-12.
+[3] Demartini CG, Sciascia L, Bosso A, et al. Artificial intelligence bringing improvements to adaptive learning in education: A case study[J]. Sustainability, 2024,
+49
+Design and implementation of AI-driven adaptive learning platform EDCS 2025, April 18–20, 2025, Shenzhen, China
+16(3): 1347.
+[4] Ezzaim A, Dahbi A, Aqqal A, et al. AI-based learning style detection in adaptive
+learning systems: a systematic literature review[J]. Journal of Computers in
+Education, 2024: 1-39.
+[5] Gligorea I, Cioca M, Oancea R, et al. Adaptive learning using artificial intelligence
+in e-learning: A literature review[J]. Education Sciences, 2023, 13(12): 1216.
+[6] Strielkowski W, Grebennikova V, Lisovskiy A, et al. AI-driven adaptive learning
+for sustainable educational transformation[J]. Sustainable Development, 2024.
+[7] Sarnato A Z, Sari W D, Rahmawati S T, et al. The evolution of E-Learning platforms: From U-Learning to AI-Driven adaptive learning systems[J]. Journal of
+Social Science Utilizing Technology, 2024, 2(2): 289-300.
+[8] Bharathi G P, Chandra I, Sanagana D P R, et al. AI-driven adaptive learning for
+enhancing business intelligence simulation games[J]. Entertainment Computing,
+2024, 50: 100699.
+[9] Rane N, Choudhary S, Rane J. Education 4.0 and 5.0: Integrating artificial intelligence (AI) for personalized and adaptive learning[EB/OL].(2023)
+[10] Isaeva R, Karasartova N, Dznunusnalieva K, et al. Enhancing learning effectiveness through adaptive learning platforms and emerging computer technologies in
+education[J]. Jurnal Ilmiah Ilmu Terapan Universitas Jambi, 2025, 9(1): 144-160.
+50

@@ -1,0 +1,1039 @@
+[
+  {
+    "source_id": 24,
+    "source": "projecteuler.net",
+    "title": "Lexicographic Permutations",
+    "text": "[Project Euler #24] Lexicographic Permutations\n\nA permutation is an ordered arrangement of objects. For example, 3124 is one possible permutation of the digits 1, 2, 3 and 4. If all of the permutations are listed numerically or alphabetically, we call it lexicographic order. The lexicographic permutations of 0, 1 and 2 are: 012 021 102 120 201 210 What is the millionth lexicographic permutation of the digits 0, 1, 2, 3, 4, 5, 6, 7, 8 and 9?",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "combinatorics",
+    "difficulty": 3,
+    "grade": 9,
+    "tags": [
+      "permut",
+      "PE#24",
+      "Project Euler",
+      "arrange"
+    ],
+    "source_url": "https://projecteuler.net/problem=24"
+  },
+  {
+    "source_id": 31,
+    "source": "projecteuler.net",
+    "title": "Coin Sums",
+    "text": "[Project Euler #31] Coin Sums\n\nIn the United Kingdom the currency is made up of pound (£) and pence (p). There are eight coins in general circulation: 1p, 2p, 5p, 10p, 20p, 50p, £1 (100p), and £2 (200p). It is possible to make £2 in the following way: 1×£1 + 1×50p + 2×20p + 1×5p + 1×2p + 3×1p How many different ways can £2 be made using any number of coins?",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "independent_events",
+    "difficulty": 3,
+    "grade": 9,
+    "tags": [
+      "Project Euler",
+      "coin",
+      "PE#31"
+    ],
+    "source_url": "https://projecteuler.net/problem=31"
+  },
+  {
+    "source_id": 49,
+    "source": "projecteuler.net",
+    "title": "Prime Permutations",
+    "text": "[Project Euler #49] Prime Permutations\n\nThe arithmetic sequence, $1487, 4817, 8147$, in which each of the terms increases by $3330$, is unusual in two ways: (i) each of the three terms are prime, and, (ii) each of the $4$-digit numbers are permutations of one another. There are no arithmetic sequences made up of three $1$-, $2$-, or $3$-digit primes, exhibiting this property, but there is one other $4$-digit increasing sequence. What $12$-digit number do you form by concatenating the three terms in this sequence?",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "combinatorics",
+    "difficulty": 3,
+    "grade": 9,
+    "tags": [
+      "permut",
+      "Project Euler",
+      "PE#49"
+    ],
+    "source_url": "https://projecteuler.net/problem=49"
+  },
+  {
+    "source_id": 52,
+    "source": "projecteuler.net",
+    "title": "Permuted Multiples",
+    "text": "[Project Euler #52] Permuted Multiples\n\nIt can be seen that the number, $125874$, and its double, $251748$, contain exactly the same digits, but in a different order. Find the smallest positive integer, $x$, such that $2x$, $3x$, $4x$, $5x$, and $6x$, contain the same digits.",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "combinatorics",
+    "difficulty": 4,
+    "grade": 9,
+    "tags": [
+      "permut",
+      "Project Euler",
+      "PE#52"
+    ],
+    "source_url": "https://projecteuler.net/problem=52"
+  },
+  {
+    "source_id": 53,
+    "source": "projecteuler.net",
+    "title": "Combinatoric Selections",
+    "text": "[Project Euler #53] Combinatoric Selections\n\nThere are exactly ten ways of selecting three from five, 12345: 123, 124, 125, 134, 135, 145, 234, 235, 245, and 345 In combinatorics, we use the notation, $\\displaystyle \\binom 5 3 = 10$. In general, $\\displaystyle \\binom n r = \\dfrac{n!}{r!(n-r)!}$, where $r \\le n$, $n! = n \\times (n-1) \\times ... \\times 3 \\times 2 \\times 1$, and $0! = 1$. It is not until $n = 23$, that a value exceeds one-million: $\\displaystyle \\binom {23} {10} = 1144066$. How many, not necessarily distinct, values of $\\displaystyle \\binom n r$ for $1 \\le n \\le 100$, are greater than one-million?",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "combinatorics",
+    "difficulty": 4,
+    "grade": 9,
+    "tags": [
+      "Project Euler",
+      "PE#53",
+      "combinat",
+      "select"
+    ],
+    "source_url": "https://projecteuler.net/problem=53"
+  },
+  {
+    "source_id": 54,
+    "source": "projecteuler.net",
+    "title": "Poker Hands",
+    "text": "[Project Euler #54] Poker Hands\n\nIn the card game poker, a hand consists of five cards and are ranked, from lowest to highest, in the following way: High Card : Highest value card. One Pair : Two cards of the same value. Two Pairs : Two different pairs. Three of a Kind : Three cards of the same value. Straight : All cards are consecutive values. Flush : All cards of the same suit. Full House : Three of a kind and a pair. Four of a Kind : Four cards of the same value. Straight Flush : All cards are consecutive values of same suit. Royal Flush : Ten, Jack, Queen, King, Ace, in same suit. The cards are valued in the order: 2, 3, 4, 5, 6, 7, 8, 9, 10, Jack, Queen, King, Ace. If two players have the same ranked hands then the rank made up of the highest value wins; for example, a pair of eights beats a pair of fives (see example 1 below). But if two ranks tie, for example, both players have a pair of queens, then highest cards in each hand are compared (see example 4 below); if the highest cards tie then the next highest cards are compared, and so on. Consider the following five hands dealt to two players: Hand Player 1 Player 2 Winner 1 5H 5C 6S 7S KD Pair of Fives 2C 3S 8S 8D TD Pair of Eights Player 2 2 5D 8C 9S JS AC Highest card Ace 2C 5C 7D 8S QH Highest card Queen Player 1 3 2D 9C AS AH AC Three Aces 3D 6D 7D TD QD Flush with Diamonds Player 2 4 4D 6S 9H QH QC Pair of Queens Highest card Nine 3D 6D 7H QD QS Pair of Queens Highest card Seven Player 1 5 2H 2D 4C 4D 4S Full House With Three Fours 3C 3D 3S 9S 9D Full House with Three Threes Player 1 The file, poker.txt , contains one-thousand random hands dealt to two players. Each line of the file contains ten cards (separated by a single space): the first five are Player 1's cards and the last five are Player 2's cards. You can assume that all hands are valid (no invalid characters or repeated cards), each player's hand is in no specific order, and in each hand there is a clear winner. How many hands does Player 1 win?",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "probability_axioms",
+    "difficulty": 4,
+    "grade": 9,
+    "tags": [
+      "card",
+      "random",
+      "PE#54",
+      "poker",
+      "Project Euler"
+    ],
+    "source_url": "https://projecteuler.net/problem=54"
+  },
+  {
+    "source_id": 62,
+    "source": "projecteuler.net",
+    "title": "Cubic Permutations",
+    "text": "[Project Euler #62] Cubic Permutations\n\nThe cube, $41063625$ ($345^3$), can be permuted to produce two other cubes: $56623104$ ($384^3$) and $66430125$ ($405^3$). In fact, $41063625$ is the smallest cube which has exactly three permutations of its digits which are also cube. Find the smallest cube for which exactly five permutations of its digits are cube.",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "combinatorics",
+    "difficulty": 4,
+    "grade": 9,
+    "tags": [
+      "permut",
+      "Project Euler",
+      "PE#62"
+    ],
+    "source_url": "https://projecteuler.net/problem=62"
+  },
+  {
+    "source_id": 70,
+    "source": "projecteuler.net",
+    "title": "Totient Permutation",
+    "text": "[Project Euler #70] Totient Permutation\n\nEuler's totient function, $\\phi(n)$ [sometimes called the phi function], is used to determine the number of positive numbers less than or equal to $n$ which are relatively prime to $n$. For example, as $1, 2, 4, 5, 7$, and $8$, are all less than nine and relatively prime to nine, $\\phi(9)=6$. The number $1$ is considered to be relatively prime to every positive number, so $\\phi(1)=1$. Interestingly, $\\phi(87109)=79180$, and it can be seen that $87109$ is a permutation of $79180$. Find the value of $n$, $1 \\lt n \\lt 10^7$, for which $\\phi(n)$ is a permutation of $n$ and the ratio $n/\\phi(n)$ produces a minimum.",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "combinatorics",
+    "difficulty": 4,
+    "grade": 9,
+    "tags": [
+      "permut",
+      "PE#70",
+      "Project Euler"
+    ],
+    "source_url": "https://projecteuler.net/problem=70"
+  },
+  {
+    "source_id": 78,
+    "source": "projecteuler.net",
+    "title": "Coin Partitions",
+    "text": "[Project Euler #78] Coin Partitions\n\nLet $p(n)$ represent the number of different ways in which $n$ coins can be separated into piles. For example, five coins can be separated into piles in exactly seven different ways, so $p(5)=7$. OOOOO OOOO O OOO OO OOO O O OO OO O OO O O O O O O O O Find the least value of $n$ for which $p(n)$ is divisible by one million.",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "independent_events",
+    "difficulty": 4,
+    "grade": 9,
+    "tags": [
+      "Project Euler",
+      "coin",
+      "PE#78"
+    ],
+    "source_url": "https://projecteuler.net/problem=78"
+  },
+  {
+    "source_id": 100,
+    "source": "projecteuler.net",
+    "title": "Arranged Probability",
+    "text": "[Project Euler #100] Arranged Probability\n\nIf a box contains twenty-one coloured discs, composed of fifteen blue discs and six red discs, and two discs were taken at random, it can be seen that the probability of taking two blue discs, $P(\\text{BB}) = (15/21) \\times (14/20) = 1/2$. The next such arrangement, for which there is exactly $50\\%$ chance of taking two blue discs at random, is a box containing eighty-five blue discs and thirty-five red discs. By finding the first arrangement to contain over $10^{12} = 1\\,000\\,000\\,000\\,000$ discs in total, determine the number of blue discs that the box would contain.",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "combinatorics",
+    "difficulty": 4,
+    "grade": 9,
+    "tags": [
+      "random",
+      "arrange",
+      "PE#100",
+      "probability",
+      "Project Euler",
+      "chance"
+    ],
+    "source_url": "https://projecteuler.net/problem=100"
+  },
+  {
+    "source_id": 114,
+    "source": "projecteuler.net",
+    "title": "Counting Block Combinations I",
+    "text": "[Project Euler #114] Counting Block Combinations I\n\nA row measuring seven units in length has red blocks with a minimum length of three units placed on it, such that any two red blocks (which are allowed to be different lengths) are separated by at least one grey square. There are exactly seventeen ways of doing this. How many ways can a row measuring fifty units in length be filled? NOTE: Although the example above does not lend itself to the possibility, in general it is permitted to mix block sizes. For example, on a row measuring eight units in length you could use red (3), grey (1), and red (4).",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "combinatorics",
+    "difficulty": 4,
+    "grade": 9,
+    "tags": [
+      "Project Euler",
+      "PE#114",
+      "combinat"
+    ],
+    "source_url": "https://projecteuler.net/problem=114"
+  },
+  {
+    "source_id": 115,
+    "source": "projecteuler.net",
+    "title": "Counting Block Combinations II",
+    "text": "[Project Euler #115] Counting Block Combinations II\n\nNOTE: This is a more difficult version of Problem 114 . A row measuring $n$ units in length has red blocks with a minimum length of $m$ units placed on it, such that any two red blocks (which are allowed to be different lengths) are separated by at least one black square. Let the fill-count function, $F(m, n)$, represent the number of ways that a row can be filled. For example, $F(3, 29) = 673135$ and $F(3, 30) = 1089155$. That is, for $m = 3$, it can be seen that $n = 30$ is the smallest value for which the fill-count function first exceeds one million. In the same way, for $m = 10$, it can be verified that $F(10, 56) = 880711$ and $F(10, 57) = 1148904$, so $n = 57$ is the least value for which the fill-count function first exceeds one million. For $m = 50$, find the least value of $n$ for which the fill-count function first exceeds one million.",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "combinatorics",
+    "difficulty": 4,
+    "grade": 9,
+    "tags": [
+      "Project Euler",
+      "PE#115",
+      "combinat"
+    ],
+    "source_url": "https://projecteuler.net/problem=115"
+  },
+  {
+    "source_id": 205,
+    "source": "projecteuler.net",
+    "title": "Dice Game",
+    "text": "[Project Euler #205] Dice Game\n\nPeter has nine four-sided (pyramidal) dice, each with faces numbered $1, 2, 3, 4$. Colin has six six-sided (cubic) dice, each with faces numbered $1, 2, 3, 4, 5, 6$. Peter and Colin roll their dice and compare totals: the highest total wins. The result is a draw if the totals are equal. What is the probability that Pyramidal Peter beats Cubic Colin? Give your answer rounded to seven decimal places in the form 0.abcdefg.",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "probability_axioms",
+    "difficulty": 5,
+    "grade": 9,
+    "tags": [
+      "Project Euler",
+      "probability",
+      "dice",
+      "PE#205"
+    ],
+    "source_url": "https://projecteuler.net/problem=205"
+  },
+  {
+    "source_id": 240,
+    "source": "projecteuler.net",
+    "title": "Top Dice",
+    "text": "[Project Euler #240] Top Dice\n\nThere are $1111$ ways in which five $6$-sided dice (sides numbered $1$ to $6$) can be rolled so that the top three sum to $15$. Some examples are: $D_1,D_2,D_3,D_4,D_5 = 4,3,6,3,5$ $D_1,D_2,D_3,D_4,D_5 = 4,3,3,5,6$ $D_1,D_2,D_3,D_4,D_5 = 3,3,3,6,6$ $D_1,D_2,D_3,D_4,D_5 = 6,6,3,3,3$ In how many ways can twenty $12$-sided dice (sides numbered $1$ to $12$) be rolled so that the top ten sum to $70$?",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "independent_events",
+    "difficulty": 5,
+    "grade": 9,
+    "tags": [
+      "Project Euler",
+      "dice",
+      "PE#240"
+    ],
+    "source_url": "https://projecteuler.net/problem=240"
+  },
+  {
+    "source_id": 251,
+    "source": "projecteuler.net",
+    "title": "Cardano Triplets",
+    "text": "[Project Euler #251] Cardano Triplets\n\nA triplet of positive integers $(a, b, c)$ is called a Cardano Triplet if it satisfies the condition: $$\\sqrt[3]{a + b \\sqrt{c}} + \\sqrt[3]{a - b \\sqrt{c}} = 1$$ For example, $(2,1,5)$ is a Cardano Triplet. There exist $149$ Cardano Triplets for which $a + b + c \\le 1000$. Find how many Cardano Triplets exist such that $a + b + c \\le 110\\,000\\,000$.",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "probability_axioms",
+    "difficulty": 5,
+    "grade": 9,
+    "tags": [
+      "card",
+      "PE#251",
+      "Project Euler"
+    ],
+    "source_url": "https://projecteuler.net/problem=251"
+  },
+  {
+    "source_id": 278,
+    "source": "projecteuler.net",
+    "title": "Linear Combinations of Semiprimes",
+    "text": "[Project Euler #278] Linear Combinations of Semiprimes\n\nGiven the values of integers $1 < a_1 < a_2 < \\dots < a_n$, consider the linear combination $q_1 a_1+q_2 a_2 + \\dots + q_n a_n=b$, using only integer values $q_k \\ge 0$. Note that for a given set of $a_k$, it may be that not all values of $b$ are possible. For instance, if $a_1=5$ and $a_2=7$, there are no $q_1 \\ge 0$ and $q_2 \\ge 0$ such that $b$ could be $1, 2, 3, 4, 6, 8, 9, 11, 13, 16, 18$ or $23$. In fact, $23$ is the largest impossible value of $b$ for $a_1=5$ and $a_2=7$. We therefore call $f(5, 7) = 23$. Similarly, it can be shown that $f(6, 10, 15)=29$ and $f(14, 22, 77) = 195$. Find $\\displaystyle \\sum f( p\\, q,p \\, r, q \\, r)$, where $p$, $q$ and $r$ are prime numbers and $p < q < r < 5000$.",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "combinatorics",
+    "difficulty": 5,
+    "grade": 9,
+    "tags": [
+      "Project Euler",
+      "combinat",
+      "PE#278"
+    ],
+    "source_url": "https://projecteuler.net/problem=278"
+  },
+  {
+    "source_id": 298,
+    "source": "projecteuler.net",
+    "title": "Selective Amnesia",
+    "text": "[Project Euler #298] Selective Amnesia\n\nLarry and Robin play a memory game involving a sequence of random numbers between 1 and 10, inclusive, that are called out one at a time. Each player can remember up to 5 previous numbers. When the called number is in a player's memory, that player is awarded a point. If it's not, the player adds the called number to his memory, removing another number if his memory is full. Both players start with empty memories. Both players always add new missed numbers to their memory but use a different strategy in deciding which number to remove: Larry's strategy is to remove the number that hasn't been called in the longest time. Robin's strategy is to remove the number that's been in the memory the longest time. Example game: Turn Called number Larry's memory Larry's score Robin's memory Robin's score 1 1 1 0 1 0 2 2 1,2 0 1,2 0 3 4 1,2,4 0 1,2,4 0 4 6 1,2,4,6 0 1,2,4,6 0 5 1 1,2,4,6 1 1,2,4,6 1 6 8 1,2,4,6,8 1 1,2,4,6,8 1 7 10 1,4,6,8,10 1 2,4,6,8,10 1 8 2 1,2,6,8,10 1 2,4,6,8,10 2 9 4 1,2,4,8,10 1 2,4,6,8,10 3 10 1 1,2,4,8,10 2 1,4,6,8,10 3 Denoting Larry's score by L and Robin's score by R , what is the expected value of | L - R | after 50 turns? Give your answer rounded to eight decimal places using the format x.xxxxxxxx .",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "combinatorics",
+    "difficulty": 5,
+    "grade": 9,
+    "tags": [
+      "random",
+      "expected",
+      "select",
+      "Project Euler",
+      "PE#298"
+    ],
+    "source_url": "https://projecteuler.net/problem=298"
+  },
+  {
+    "source_id": 323,
+    "source": "projecteuler.net",
+    "title": "Bitwise-OR Operations on Random Integers",
+    "text": "[Project Euler #323] Bitwise-OR Operations on Random Integers\n\nLet $y_0, y_1, y_2, \\dots$ be a sequence of random unsigned $32$-bit integers (i.e. $0 \\le y_i \\lt 2^{32}$, every value equally likely). For the sequence $x_i$ the following recursion is given: $x_0 = 0$ and $x_i = x_{i - 1} \\boldsymbol \\mid y_{i - 1}$, for $i \\gt 0$. ($\\boldsymbol \\mid$ is the bitwise-OR operator). It can be seen that eventually there will be an index $N$ such that $x_i = 2^{32} - 1$ (a bit-pattern of all ones) for all $i \\ge N$. Find the expected value of $N$. Give your answer rounded to $10$ digits after the decimal point.",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "random_variables",
+    "difficulty": 5,
+    "grade": 9,
+    "tags": [
+      "PE#323",
+      "Project Euler",
+      "random",
+      "expected"
+    ],
+    "source_url": "https://projecteuler.net/problem=323"
+  },
+  {
+    "source_id": 336,
+    "source": "projecteuler.net",
+    "title": "Maximix Arrangements",
+    "text": "[Project Euler #336] Maximix Arrangements\n\nA train is used to transport four carriages in the order: ABCD. However, sometimes when the train arrives to collect the carriages they are not in the correct order. To rearrange the carriages they are all shunted on to a large rotating turntable. After the carriages are uncoupled at a specific point the train moves off the turntable pulling the carriages still attached with it. The remaining carriages are rotated 180 degrees. All of the carriages are then rejoined and this process is repeated as often as necessary in order to obtain the least number of uses of the turntable. Some arrangements, such as ADCB, can be solved easily: the carriages are separated between A and D, and after DCB are rotated the correct order has been achieved. However, Simple Simon, the train driver, is not known for his efficiency, so he always solves the problem by initially getting carriage A in the correct place, then carriage B, and so on. Using four carriages, the worst possible arrangements for Simon, which we shall call maximix arrangements , are DACB and DBAC; each requiring him five rotations (although, using the most efficient approach, they could be solved using just three rotations). The process he uses for DACB is shown below. It can be verified that there are 24 maximix arrangements for six carriages, of which the tenth lexicographic maximix arrangement is DFAECB. Find the 2011 th lexicographic maximix arrangement for eleven carriages.",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "combinatorics",
+    "difficulty": 5,
+    "grade": 9,
+    "tags": [
+      "Project Euler",
+      "PE#336",
+      "arrange"
+    ],
+    "source_url": "https://projecteuler.net/problem=336"
+  },
+  {
+    "source_id": 376,
+    "source": "projecteuler.net",
+    "title": "Nontransitive Sets of Dice",
+    "text": "[Project Euler #376] Nontransitive Sets of Dice\n\nConsider the following set of dice with nonstandard pips: Die $A$: $1$ $4$ $4$ $4$ $4$ $4$ Die $B$: $2$ $2$ $2$ $5$ $5$ $5$ Die $C$: $3$ $3$ $3$ $3$ $3$ $6$ A game is played by two players picking a die in turn and rolling it. The player who rolls the highest value wins. If the first player picks die $A$ and the second player picks die $B$ we get $P(\\text{second player wins}) = 7/12 \\gt 1/2$. If the first player picks die $B$ and the second player picks die $C$ we get $P(\\text{second player wins}) = 7/12 \\gt 1/2$. If the first player picks die $C$ and the second player picks die $A$ we get $P(\\text{second player wins}) = 25/36 \\gt 1/2$. So whatever die the first player picks, the second player can pick another die and have a larger than $50\\%$ chance of winning. A set of dice having this property is called a nontransitive set of dice . We wish to investigate how many sets of nontransitive dice exist. We will assume the following conditions: There are three six-sided dice with each side having between $1$ and $N$ pips, inclusive. Dice with the same set of pips are equal, regardless of which side on the die the pips are located. The same pip value may appear on multiple dice; if both players roll the same value neither player wins. The sets of dice $\\{A,B,C\\}$, $\\{B,C,A\\}$ and $\\{C,A,B\\}$ are the same set. For $N = 7$ we find there are $9780$ such sets. How many are there for $N = 30$?",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "independent_events",
+    "difficulty": 5,
+    "grade": 9,
+    "tags": [
+      "Project Euler",
+      "dice",
+      "chance",
+      "PE#376"
+    ],
+    "source_url": "https://projecteuler.net/problem=376"
+  },
+  {
+    "source_id": 389,
+    "source": "projecteuler.net",
+    "title": "Platonic Dice",
+    "text": "[Project Euler #389] Platonic Dice\n\nAn unbiased single $4$-sided die is thrown and its value, $T$, is noted. $T$ unbiased $6$-sided dice are thrown and their scores are added together. The sum, $C$, is noted. $C$ unbiased $8$-sided dice are thrown and their scores are added together. The sum, $O$, is noted. $O$ unbiased $12$-sided dice are thrown and their scores are added together. The sum, $D$, is noted. $D$ unbiased $20$-sided dice are thrown and their scores are added together. The sum, $I$, is noted. Find the variance of $I$, and give your answer rounded to $4$ decimal places.",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "independent_events",
+    "difficulty": 5,
+    "grade": 9,
+    "tags": [
+      "Project Euler",
+      "PE#389",
+      "dice"
+    ],
+    "source_url": "https://projecteuler.net/problem=389"
+  },
+  {
+    "source_id": 444,
+    "source": "projecteuler.net",
+    "title": "The Roundtable Lottery",
+    "text": "[Project Euler #444] The Roundtable Lottery\n\nA group of $p$ people decide to sit down at a round table and play a lottery-ticket trading game. Each person starts off with a randomly-assigned, unscratched lottery ticket. Each ticket, when scratched, reveals a whole-pound prize ranging anywhere from £1 to £$p$, with no two tickets alike. The goal of the game is for all of the players to maximize the winnings of the ticket they hold upon leaving the game. An arbitrary person is chosen to be the first player. Going around the table, each player has only one of two options: The player can choose to scratch the ticket and reveal its worth to everyone at the table. If the player's ticket is unscratched, then the player may trade it with a previous player's scratched ticket, and then leaves the game with that ticket. The previous player then scratches the newly-acquired ticket and reveals its worth to everyone at the table. The game ends once all tickets have been scratched. All players still remaining at the table must leave with their currently-held tickets. Assume that players will use the optimal strategy for maximizing the expected value of their ticket winnings. Let $E(p)$ represent the expected number of players left at the table when the game ends in a game consisting of $p$ players. E.g. $E(111) = 5.2912$ when rounded to 5 significant digits. Let $S_1(N) = \\sum \\limits_{p = 1}^{N} {E(p)}$. Let $S_k(N) = \\sum \\limits_{p = 1}^{N} {S_{k-1}(p)}$ for $k \\gt 1$. Find $S_{20}(10^{14})$ and write the answer in scientific notation rounded to 10 significant digits. Use a lowercase e to separate mantissa and exponent. For example, the answer for $S_3(100)$ would be 5.983679014e5.",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "combinatorics",
+    "difficulty": 5,
+    "grade": 9,
+    "tags": [
+      "random",
+      "PE#444",
+      "lottery",
+      "expected",
+      "choose",
+      "Project Euler"
+    ],
+    "source_url": "https://projecteuler.net/problem=444"
+  },
+  {
+    "source_id": 458,
+    "source": "projecteuler.net",
+    "title": "Permutations of Project",
+    "text": "[Project Euler #458] Permutations of Project\n\nConsider the alphabet $A$ made out of the letters of the word \"$\\text{project}$\": $A=\\{\\text c,\\text e,\\text j,\\text o,\\text p,\\text r,\\text t\\}$. Let $T(n)$ be the number of strings of length $n$ consisting of letters from $A$ that do not have a substring that is one of the $5040$ permutations of \"$\\text{project}$\". $T(7)=7^7-7!=818503$. Find $T(10^{12})$. Give the last $9$ digits of your answer.",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "combinatorics",
+    "difficulty": 5,
+    "grade": 9,
+    "tags": [
+      "permut",
+      "Project Euler",
+      "PE#458"
+    ],
+    "source_url": "https://projecteuler.net/problem=458"
+  },
+  {
+    "source_id": 462,
+    "source": "projecteuler.net",
+    "title": "Permutation of 3-smooth Numbers",
+    "text": "[Project Euler #462] Permutation of 3-smooth Numbers\n\nA $3$-smooth number is an integer which has no prime factor larger than $3$. For an integer $N$, we define $S(N)$ as the set of $3$-smooth numbers less than or equal to $N$. For example, $S(20) = \\{ 1, 2, 3, 4, 6, 8, 9, 12, 16, 18 \\}$. We define $F(N)$ as the number of permutations of $S(N)$ in which each element comes after all of its proper divisors. This is one of the possible permutations for $N = 20$. - $1, 2, 4, 3, 9, 8, 16, 6, 18, 12.$ This is not a valid permutation because $12$ comes before its divisor $6$. - $1, 2, 4, 3, 9, 8, \\boldsymbol{12}, 16, \\boldsymbol 6, 18$. We can verify that $F(6) = 5$, $F(8) = 9$, $F(20) = 450$ and $F(1000) \\approx 8.8521816557\\mathrm e21$. Find $F(10^{18})$. Give as your answer its scientific notation rounded to ten digits after the decimal point. When giving your answer, use a lowercase e to separate mantissa and exponent. E.g. if the answer is $112\\,233\\,445\\,566\\,778\\,899$ then the answer format would be 1.1223344557e17.",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "combinatorics",
+    "difficulty": 5,
+    "grade": 9,
+    "tags": [
+      "PE#462",
+      "permut",
+      "Project Euler"
+    ],
+    "source_url": "https://projecteuler.net/problem=462"
+  },
+  {
+    "source_id": 483,
+    "source": "projecteuler.net",
+    "title": "Repeated Permutation",
+    "text": "[Project Euler #483] Repeated Permutation\n\nWe define a permutation as an operation that rearranges the order of the elements $\\{1, 2, 3, ..., n\\}$. There are $n!$ such permutations, one of which leaves the elements in their initial order. For $n = 3$ we have $3! = 6$ permutations: $P_1 =$ keep the initial order $P_2 =$ exchange the 1 st and 2 nd elements $P_3 =$ exchange the 1 st and 3 rd elements $P_4 =$ exchange the 2 nd and 3 rd elements $P_5 =$ rotate the elements to the right $P_6 =$ rotate the elements to the left If we select one of these permutations, and we re-apply the same permutation repeatedly, we eventually restore the initial order. For a permutation $P_i$, let $f(P_i)$ be the number of steps required to restore the initial order by applying the permutation $P_i$ repeatedly. For $n = 3$, we obtain: $f(P_1) = 1$ : $(1,2,3) \\to (1,2,3)$ $f(P_2) = 2$ : $(1,2,3) \\to (2,1,3) \\to (1,2,3)$ $f(P_3) = 2$ : $(1,2,3) \\to (3,2,1) \\to (1,2,3)$ $f(P_4) = 2$ : $(1,2,3) \\to (1,3,2) \\to (1,2,3)$ $f(P_5) = 3$ : $(1,2,3) \\to (3,1,2) \\to (2,3,1) \\to (1,2,3)$ $f(P_6) = 3$ : $(1,2,3) \\to (2,3,1) \\to (3,1,2) \\to (1,2,3)$ Let $g(n)$ be the average value of $f^2(P_i)$ over all permutations $P_i$ of length $n$. $g(3) = (1^2 + 2^2 + 2^2 + 2^2 + 3^2 + 3^2)/3! = 31/6 \\approx 5.166666667\\mathrm e0$ $g(5) = 2081/120 \\approx 1.734166667\\mathrm e1$ $g(20) = 12422728886023769167301/2432902008176640000 \\approx 5.106136147\\mathrm e3$ Find $g(350)$ and write the answer in scientific notation rounded to $10$ significant digits, using a lowercase e to separate mantissa and exponent, as in the examples above.",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "combinatorics",
+    "difficulty": 5,
+    "grade": 9,
+    "tags": [
+      "permut",
+      "PE#483",
+      "arrange",
+      "select",
+      "Project Euler"
+    ],
+    "source_url": "https://projecteuler.net/problem=483"
+  },
+  {
+    "source_id": 499,
+    "source": "projecteuler.net",
+    "title": "St. Petersburg Lottery",
+    "text": "[Project Euler #499] St. Petersburg Lottery\n\nA gambler decides to participate in a special lottery. In this lottery the gambler plays a series of one or more games. Each game costs $m$ pounds to play and starts with an initial pot of $1$ pound. The gambler flips an unbiased coin. Every time a head appears, the pot is doubled and the gambler continues. When a tail appears, the game ends and the gambler collects the current value of the pot. The gambler is certain to win at least $1$ pound, the starting value of the pot, at the cost of $m$ pounds, the initial fee. The game ends if the gambler's fortune falls below $m$ pounds. Let $p_m(s)$ denote the probability that the gambler will never run out of money in this lottery given an initial fortune $s$ and the cost per game $m$. For example $p_2(2) \\approx 0.2522$, $p_2(5) \\approx 0.6873$ and $p_6(10\\,000) \\approx 0.9952$ (note: $p_m(s) = 0$ for $s \\lt m$). Find $p_{15}(10^9)$ and give your answer rounded to $7$ decimal places behind the decimal point in the form 0.abcdefg.",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "probability_axioms",
+    "difficulty": 5,
+    "grade": 9,
+    "tags": [
+      "lottery",
+      "probability",
+      "Project Euler",
+      "coin",
+      "PE#499"
+    ],
+    "source_url": "https://projecteuler.net/problem=499"
+  },
+  {
+    "source_id": 519,
+    "source": "projecteuler.net",
+    "title": "Tricoloured Coin Fountains",
+    "text": "[Project Euler #519] Tricoloured Coin Fountains\n\nAn arrangement of coins in one or more rows with the bottom row being a block without gaps and every coin in a higher row touching exactly two coins in the row below is called a fountain of coins. Let $f(n)$ be the number of possible fountains with $n$ coins. For $4$ coins there are three possible arrangements: Therefore $f(4) = 3$ while $f(10) = 78$. Let $T(n)$ be the number of all possible colourings with three colours for all $f(n)$ different fountains with $n$ coins, given the condition that no two touching coins have the same colour. Below you see the possible colourings for one of the three valid fountains for $4$ coins: You are given that $T(4) = 48$ and $T(10) = 17760$. Find the last $9$ digits of $T(20000)$.",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "combinatorics",
+    "difficulty": 5,
+    "grade": 9,
+    "tags": [
+      "Project Euler",
+      "PE#519",
+      "coin",
+      "arrange"
+    ],
+    "source_url": "https://projecteuler.net/problem=519"
+  },
+  {
+    "source_id": 527,
+    "source": "projecteuler.net",
+    "title": "Randomized Binary Search",
+    "text": "[Project Euler #527] Randomized Binary Search\n\nA secret integer $t$ is selected at random within the range $1 \\le t \\le n$. The goal is to guess the value of $t$ by making repeated guesses, via integer $g$. After a guess is made, there are three possible outcomes, in which it will be revealed that either $g \\lt t$, $g = t$, or $g \\gt t$. Then the process can repeat as necessary. Normally, the number of guesses required on average can be minimized with a binary search: Given a lower bound $L$ and upper bound $H$ (initialized to $L = 1$ and $H = n$), let $g = \\lfloor(L+H)/2\\rfloor$ where $\\lfloor \\cdot \\rfloor$ is the integer floor function. If $g = t$, the process ends. Otherwise, if $g \\lt t$, set $L = g+1$, but if $g \\gt t$ instead, set $H = g - 1$. After setting the new bounds, the search process repeats, and ultimately ends once $t$ is found. Even if $t$ can be deduced without searching, assume that a search will be required anyway to confirm the value. Your friend Bob believes that the standard binary search is not that much better than his randomized variant: Instead of setting $g = \\lfloor(L+H)/2\\rfloor$, simply let $g$ be a random integer between $L$ and $H$, inclusive. The rest of the algorithm is the same as the standard binary search. This new search routine will be referred to as a random binary search . Given that $1 \\le t \\le n$ for random $t$, let $B(n)$ be the expected number of guesses needed to find $t$ using the standard binary search, and let $R(n)$ be the expected number of guesses needed to find $t$ using the random binary search. For example, $B(6) = 2.33333333$ and $R(6) = 2.71666667$ when rounded to $8$ decimal places. Find $R(10^{10}) - B(10^{10})$ rounded to $8$ decimal places.",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "combinatorics",
+    "difficulty": 5,
+    "grade": 9,
+    "tags": [
+      "random",
+      "expected",
+      "PE#527",
+      "select",
+      "Project Euler"
+    ],
+    "source_url": "https://projecteuler.net/problem=527"
+  },
+  {
+    "source_id": 547,
+    "source": "projecteuler.net",
+    "title": "Distance of Random Points Within Hollow Square Laminae",
+    "text": "[Project Euler #547] Distance of Random Points Within Hollow Square Laminae\n\nAssuming that two points are chosen randomly (with uniform distribution ) within a rectangle, it is possible to determine the expected value of the distance between these two points. For example, the expected distance between two random points in a unit square is about $0.521405$, while the expected distance between two random points in a rectangle with side lengths $2$ and $3$ is about $1.317067$. Now we define a hollow square lamina of size $n$ to be an integer sized square with side length $n \\ge 3$ consisting of $n^2$ unit squares from which a rectangle consisting of $x \\times y$ unit squares ($1 \\le x,y \\le n - 2$) within the original square has been removed. For $n = 3$ there exists only one hollow square lamina: For $n = 4$ you can find $9$ distinct hollow square laminae, allowing shapes to reappear in rotated or mirrored form: Let $S(n)$ be the sum of the expected distance between two points chosen randomly within each of the possible hollow square laminae of size $n$. The two points have to lie within the area left after removing the inner rectangle, i.e. the gray-colored areas in the illustrations above. For example, $S(3) = 1.6514$ and $S(4) = 19.6564$, rounded to four digits after the decimal point. Find $S(40)$ rounded to four digits after the decimal point.",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "random_variables",
+    "difficulty": 5,
+    "grade": 9,
+    "tags": [
+      "PE#547",
+      "random",
+      "expected",
+      "distribution",
+      "Project Euler"
+    ],
+    "source_url": "https://projecteuler.net/problem=547"
+  },
+  {
+    "source_id": 559,
+    "source": "projecteuler.net",
+    "title": "Permuted Matrices",
+    "text": "[Project Euler #559] Permuted Matrices\n\nAn ascent of a column $j$ in a matrix occurs if the value of column $j$ is smaller than the value of column $j + 1$ in all rows. Let $P(k, r, n)$ be the number of $r \\times n$ matrices with the following properties: The rows are permutations of $\\{1, 2, 3, \\dots, n\\}$. Numbering the first column as $1$, a column ascent occurs at column $j \\lt n$ if and only if $j$ is not a multiple of $k$. For example, $P(1, 2, 3) = 19$, $P(2, 4, 6) = 65508751$ and $P(7, 5, 30) \\bmod 1000000123 = 161858102$. Let $Q(n) = \\displaystyle \\sum_{k=1}^n P(k, n, n)$. For example, $Q(5) = 21879393751$ and $Q(50) \\bmod 1000000123 = 819573537$. Find $Q(50000) \\bmod 1000000123$.",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "combinatorics",
+    "difficulty": 5,
+    "grade": 9,
+    "tags": [
+      "PE#559",
+      "permut",
+      "Project Euler"
+    ],
+    "source_url": "https://projecteuler.net/problem=559"
+  },
+  {
+    "source_id": 595,
+    "source": "projecteuler.net",
+    "title": "Incremental Random Sort",
+    "text": "[Project Euler #595] Incremental Random Sort\n\nA deck of cards numbered from $1$ to $n$ is shuffled randomly such that each permutation is equally likely. The cards are to be sorted into ascending order using the following technique: Look at the initial sequence of cards. If it is already sorted, then there is no need for further action. Otherwise, if any subsequences of cards happen to be in the correct place relative to one another (ascending with no gaps), then those subsequences are fixed by attaching the cards together. For example, with $7$ cards initially in the order 4123756, the cards labelled 1, 2 and 3 would be attached together, as would 5 and 6. The cards are 'shuffled' by being thrown into the air, but note that any correctly sequenced cards remain attached, so their orders are maintained. The cards (or bundles of attached cards) are then picked up randomly. You should assume that this randomisation is unbiased, despite the fact that some cards are single, and others are grouped together. Repeat steps 1 and 2 until the cards are sorted. Let $S(n)$ be the expected number of shuffles needed to sort the cards. Since the order is checked before the first shuffle, $S(1) = 0$. You are given that $S(2) = 1$, and $S(5) = 4213/871$. Find $S(52)$, and give your answer rounded to $8$ decimal places.",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "combinatorics",
+    "difficulty": 5,
+    "grade": 9,
+    "tags": [
+      "permut",
+      "random",
+      "card",
+      "expected",
+      "Project Euler",
+      "PE#595"
+    ],
+    "source_url": "https://projecteuler.net/problem=595"
+  },
+  {
+    "source_id": 605,
+    "source": "projecteuler.net",
+    "title": "Pairwise Coin-Tossing Game",
+    "text": "[Project Euler #605] Pairwise Coin-Tossing Game\n\nConsider an $n$-player game played in consecutive pairs: Round $1$ takes place between players $1$ and $2$, round $2$ takes place between players $2$ and $3$, and so on and so forth, all the way up to round $n$, which takes place between players $n$ and $1$. Then round $n+1$ takes place between players $1$ and $2$ as the entire cycle starts again. In other words, during round $r$, player $((r-1) \\bmod n) + 1$ faces off against player $(r \\bmod n) + 1$. During each round, a fair coin is tossed to decide which of the two players wins that round. If any given player wins both rounds $r$ and $r+1$, then that player wins the entire game. Let $P_n(k)$ be the probability that player $k$ wins in an $n$-player game, in the form of a reduced fraction. For example, $P_3(1) = 12/49$ and $P_6(2) = 368/1323$. Let $M_n(k)$ be the product of the reduced numerator and denominator of $P_n(k)$. For example, $M_3(1) = 588$ and $M_6(2) = 486864$. Find the last $8$ digits of $M_{10^8+7}(10^4+7)$.",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "probability_axioms",
+    "difficulty": 5,
+    "grade": 9,
+    "tags": [
+      "PE#605",
+      "Project Euler",
+      "probability",
+      "coin"
+    ],
+    "source_url": "https://projecteuler.net/problem=605"
+  },
+  {
+    "source_id": 631,
+    "source": "projecteuler.net",
+    "title": "Constrained Permutations",
+    "text": "[Project Euler #631] Constrained Permutations\n\nLet $(p_1 p_2 \\ldots p_k)$ denote the permutation of the set ${1, ..., k}$ that maps $p_i\\mapsto i$. Define the length of the permutation to be $k$; note that the empty permutation $()$ has length zero. Define an occurrence of a permutation $p=(p_1 p_2 \\cdots p_k)$ in a permutation $P=(P_1 P_2 \\cdots P_n)$ to be a sequence $1\\leq t_1 \\lt t_2 \\lt \\cdots \\lt t_k \\leq n$ such that $p_i \\lt p_j$ if and only if $P_{t_i} \\lt P_{t_j}$ for all $i,j \\in \\{1, \\dots, k\\}$. For example, $(1243)$ occurs twice in the permutation $(314625)$: once as the 1st, 3rd, 4th and 6th elements $(3\\,\\,46\\,\\,5)$, and once as the 2nd, 3rd, 4th and 6th elements $(\\,\\,146\\,\\,5)$. Let $f(n, m)$ be the number of permutations $P$ of length at most $n$ such that there is no occurrence of the permutation $1243$ in $P$ and there are at most $m$ occurrences of the permutation $21$ in $P$. For example, $f(2,0) = 3$, with the permutations $()$, $(1)$, $(1,2)$ but not $(2,1)$. You are also given that $f(4, 5) = 32$ and $f(10, 25) = 294\\,400$. Find $f(10^{18}, 40)$ modulo $1\\,000\\,000\\,007$.",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "combinatorics",
+    "difficulty": 5,
+    "grade": 9,
+    "tags": [
+      "permut",
+      "Project Euler",
+      "PE#631"
+    ],
+    "source_url": "https://projecteuler.net/problem=631"
+  },
+  {
+    "source_id": 641,
+    "source": "projecteuler.net",
+    "title": "A Long Row of Dice",
+    "text": "[Project Euler #641] A Long Row of Dice\n\nConsider a row of $n$ dice all showing 1. First turn every second die,$ (2,4,6,\\ldots)$, so that the number showing is increased by 1. Then turn every third die. The sixth die will now show a 3. Then turn every fourth die and so on until every $n$th die (only the last die) is turned. If the die to be turned is showing a 6 then it is changed to show a 1. Let $f(n)$ be the number of dice that are showing a 1 when the process finishes. You are given $f(100)=2$ and $f(10^8) = 69$. Find $f(10^{36})$.",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "independent_events",
+    "difficulty": 5,
+    "grade": 9,
+    "tags": [
+      "Project Euler",
+      "dice",
+      "PE#641"
+    ],
+    "source_url": "https://projecteuler.net/problem=641"
+  },
+  {
+    "source_id": 687,
+    "source": "projecteuler.net",
+    "title": "Shuffling Cards",
+    "text": "[Project Euler #687] Shuffling Cards\n\nA standard deck of $52$ playing cards, which consists of thirteen ranks (Ace, Two, ..., Ten, King, Queen and Jack) each in four suits (Clubs, Diamonds, Hearts and Spades), is randomly shuffled. Let us call a rank perfect if no two cards of that same rank appear next to each other after the shuffle. It can be seen that the expected number of ranks that are perfect after a random shuffle equals $\\frac {4324} {425} \\approx 10.1741176471$. Find the probability that the number of perfect ranks is prime. Give your answer rounded to $10$ decimal places.",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "random_variables",
+    "difficulty": 5,
+    "grade": 9,
+    "tags": [
+      "card",
+      "random",
+      "expected",
+      "probability",
+      "PE#687",
+      "Project Euler"
+    ],
+    "source_url": "https://projecteuler.net/problem=687"
+  },
+  {
+    "source_id": 695,
+    "source": "projecteuler.net",
+    "title": "Random Rectangles",
+    "text": "[Project Euler #695] Random Rectangles\n\nThree points, $P_1$, $P_2$ and $P_3$, are randomly selected within a unit square. Consider the three rectangles with sides parallel to the sides of the unit square and a diagonal that is one of the three line segments $\\overline{P_1P_2}$, $\\overline{P_1P_3}$ or $\\overline{P_2P_3}$ (see picture below). We are interested in the rectangle with the second biggest area. In the example above that happens to be the green rectangle defined with the diagonal $\\overline{P_2P_3}$. Find the expected value of the area of the second biggest of the three rectangles. Give your answer rounded to 10 digits after the decimal point.",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "combinatorics",
+    "difficulty": 5,
+    "grade": 9,
+    "tags": [
+      "random",
+      "expected",
+      "PE#695",
+      "select",
+      "Project Euler"
+    ],
+    "source_url": "https://projecteuler.net/problem=695"
+  },
+  {
+    "source_id": 697,
+    "source": "projecteuler.net",
+    "title": "Randomly Decaying Sequence",
+    "text": "[Project Euler #697] Randomly Decaying Sequence\n\nGiven a fixed real number $c$, define a random sequence $(X_n)_{n\\ge 0}$ by the following random process: $X_0 = c$ (with probability 1). For $n>0$, $X_n = U_n X_{n-1}$ where $U_n$ is a real number chosen at random between zero and one, uniformly, and independently of all previous choices $(U_m)_{m<n}$. If we desire there to be precisely a 25% probability that $X_{100}<1$, then this can be arranged by fixing $c$ such that $\\log_{10} c \\approx 46.27$. Suppose now that $c$ is set to a different value, so that there is precisely a 25% probability that $X_{10\\,000\\,000}<1$. Find $\\log_{10} c$ and give your answer rounded to two places after the decimal point.",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "combinatorics",
+    "difficulty": 5,
+    "grade": 9,
+    "tags": [
+      "PE#697",
+      "random",
+      "arrange",
+      "probability",
+      "Project Euler"
+    ],
+    "source_url": "https://projecteuler.net/problem=697"
+  },
+  {
+    "source_id": 700,
+    "source": "projecteuler.net",
+    "title": "Eulercoin",
+    "text": "[Project Euler #700] Eulercoin\n\nLeonhard Euler was born on 15 April 1707. Consider the sequence 1504170715041707 n mod 4503599627370517. An element of this sequence is defined to be an Eulercoin if it is strictly smaller than all previously found Eulercoins. For example, the first term is 1504170715041707 which is the first Eulercoin. The second term is 3008341430083414 which is greater than 1504170715041707 so is not an Eulercoin. However, the third term is 8912517754604 which is small enough to be a new Eulercoin. The sum of the first 2 Eulercoins is therefore 1513083232796311. Find the sum of all Eulercoins.",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "independent_events",
+    "difficulty": 5,
+    "grade": 9,
+    "tags": [
+      "Project Euler",
+      "PE#700",
+      "coin"
+    ],
+    "source_url": "https://projecteuler.net/problem=700"
+  },
+  {
+    "source_id": 701,
+    "source": "projecteuler.net",
+    "title": "Random Connected Area",
+    "text": "[Project Euler #701] Random Connected Area\n\nConsider a rectangle made up of $W \\times H$ square cells each with area $1$. Each cell is independently coloured black with probability $0.5$ otherwise white. Black cells sharing an edge are assumed to be connected. Consider the maximum area of connected cells. Define $E(W,H)$ to be the expected value of this maximum area. For example, $E(2,2)=1.875$, as illustrated below. You are also given $E(4, 4) = 5.76487732$, rounded to $8$ decimal places. Find $E(7, 7)$, rounded to $8$ decimal places.",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "random_variables",
+    "difficulty": 5,
+    "grade": 9,
+    "tags": [
+      "random",
+      "expected",
+      "PE#701",
+      "probability",
+      "Project Euler"
+    ],
+    "source_url": "https://projecteuler.net/problem=701"
+  },
+  {
+    "source_id": 720,
+    "source": "projecteuler.net",
+    "title": "Unpredictable Permutations",
+    "text": "[Project Euler #720] Unpredictable Permutations\n\nConsider all permutations of $\\{1, 2, \\ldots N\\}$, listed in lexicographic order. For example, for $N=4$, the list starts as follows: $$\\displaylines{ (1, 2, 3, 4) \\\\ (1, 2, 4, 3) \\\\ (1, 3, 2, 4) \\\\ (1, 3, 4, 2) \\\\ (1, 4, 2, 3) \\\\ (1, 4, 3, 2) \\\\ (2, 1, 3, 4) \\\\ \\vdots }$$ Let us call a permutation $P$ unpredictable if there is no choice of three indices $i \\lt j \\lt k$ such that $P(i)$, $P(j)$ and $P(k)$ constitute an arithmetic progression. For example, $P=(3, 4, 2, 1)$ is not unpredictable because $P(1), P(3), P(4)$ is an arithmetic progression. Let $S(N)$ be the position within the list of the first unpredictable permutation. For example, given $N = 4$, the first unpredictable permutation is $(1, 3, 2, 4)$ so $S(4) = 3$. You are also given that $S(8) = 2295$ and $S(32) \\equiv 641839205 \\pmod{1\\,000\\,000\\,007}$. Find $S(2^{25})$. Give your answer modulo $1\\,000\\,000\\,007$.",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "combinatorics",
+    "difficulty": 5,
+    "grade": 9,
+    "tags": [
+      "permut",
+      "Project Euler",
+      "dice",
+      "PE#720"
+    ],
+    "source_url": "https://projecteuler.net/problem=720"
+  },
+  {
+    "source_id": 728,
+    "source": "projecteuler.net",
+    "title": "Circle of Coins",
+    "text": "[Project Euler #728] Circle of Coins\n\nConsider $n$ coins arranged in a circle where each coin shows heads or tails. A move consists of turning over $k$ consecutive coins: tail-head or head-tail. Using a sequence of these moves the objective is to get all the coins showing heads. Consider the example, shown below, where $n=8$ and $k=3$ and the initial state is one coin showing tails (black). The example shows a solution for this state. For given values of $n$ and $k$ not all states are solvable. Let $F(n,k)$ be the number of states that are solvable. You are given that $F(3,2) = 4$, $F(8,3) = 256$ and $F(9,3) = 128$. Further define: $$S(N) = \\sum_{n=1}^N\\sum_{k=1}^n F(n,k).$$ You are also given that $S(3) = 22$, $S(10) = 10444$ and $S(10^3) \\equiv 853837042 \\pmod{1\\,000\\,000\\,007}$ Find $S(10^7)$. Give your answer modulo $1\\,000\\,000\\,007$.",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "combinatorics",
+    "difficulty": 5,
+    "grade": 9,
+    "tags": [
+      "Project Euler",
+      "coin",
+      "PE#728",
+      "arrange"
+    ],
+    "source_url": "https://projecteuler.net/problem=728"
+  },
+  {
+    "source_id": 737,
+    "source": "projecteuler.net",
+    "title": "Coin Loops",
+    "text": "[Project Euler #737] Coin Loops\n\nA game is played with many identical, round coins on a flat table. Consider a line perpendicular to the table. The first coin is placed on the table touching the line. Then, one by one, the coins are placed horizontally on top of the previous coin and touching the line. The complete stack of coins must be balanced after every placement. The diagram below [not to scale] shows a possible placement of 8 coins where point $P$ represents the line. It is found that a minimum of $31$ coins are needed to form a coin loop around the line, i.e. if in the projection of the coins on the table the centre of the $n$th coin is rotated $\\theta_n$, about the line, from the centre of the $(n-1)$th coin then the sum of $\\displaystyle\\sum_{k=2}^n \\theta_k$ is first larger than $360^\\circ$ when $n=31$. In general, to loop $k$ times, $n$ is the smallest number for which the sum is greater than $360^\\circ k$. Also, $154$ coins are needed to loop two times around the line, and $6947$ coins to loop ten times. Calculate the number of coins needed to loop $2020$ times around the line.",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "independent_events",
+    "difficulty": 5,
+    "grade": 9,
+    "tags": [
+      "PE#737",
+      "Project Euler",
+      "coin"
+    ],
+    "source_url": "https://projecteuler.net/problem=737"
+  },
+  {
+    "source_id": 750,
+    "source": "projecteuler.net",
+    "title": "Optimal Card Stacking",
+    "text": "[Project Euler #750] Optimal Card Stacking\n\nCard Stacking is a game on a computer starting with an array of $N$ cards labelled $1,2,\\ldots,N$. A stack of cards can be moved by dragging horizontally with the mouse to another stack but only when the resulting stack is in sequence. The goal of the game is to combine the cards into a single stack using minimal total drag distance. For the given arrangement of 6 cards the minimum total distance is $1 + 3 + 1 + 1 + 2 = 8$. For $N$ cards, the cards are arranged so that the card at position $n$ is $3^n\\bmod(N+1), 1\\le n\\le N$. We define $G(N)$ to be the minimal total drag distance to arrange these cards into a single sequence. For example, when $N = 6$ we get the sequence $3,2,6,4,5,1$ and $G(6) = 8$. You are given $G(16) = 47$. Find $G(976)$. Note: $G(N)$ is not defined for all values of $N$.",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "combinatorics",
+    "difficulty": 5,
+    "grade": 9,
+    "tags": [
+      "card",
+      "Project Euler",
+      "PE#750",
+      "arrange"
+    ],
+    "source_url": "https://projecteuler.net/problem=750"
+  },
+  {
+    "source_id": 751,
+    "source": "projecteuler.net",
+    "title": "Concatenation Coincidence",
+    "text": "[Project Euler #751] Concatenation Coincidence\n\nA non-decreasing sequence of integers $a_n$ can be generated from any positive real value $\\theta$ by the following procedure: $$\\begin{align} \\begin{split} b_1 &= \\theta \\\\ b_n &= \\left\\lfloor b_{n-1} \\right\\rfloor \\left(b_{n-1} - \\left\\lfloor b_{n-1} \\right\\rfloor + 1\\right)~~~\\forall ~ n \\geq 2 \\\\ a_n &= \\left\\lfloor b_{n} \\right\\rfloor \\end{split} \\end{align}$$ Where $\\left\\lfloor \\cdot \\right\\rfloor$ is the floor function. For example, $\\theta=2.956938891377988...$ generates the Fibonacci sequence: $2, 3, 5, 8, 13, 21, 34, 55, 89, ...$ The concatenation of a sequence of positive integers $a_n$ is a real value denoted $\\tau$ constructed by concatenating the elements of the sequence after the decimal point, starting at $a_1$: $a_1.a_2a_3a_4...$ For example, the Fibonacci sequence constructed from $\\theta=2.956938891377988...$ yields the concatenation $\\tau=2.3581321345589...$ Clearly, $\\tau \\neq \\theta$ for this value of $\\theta$. Find the only value of $\\theta$ for which the generated sequence starts at $a_1=2$ and the concatenation of the generated sequence equals the original value: $\\tau = \\theta$. Give your answer rounded to $24$ places after the decimal point.",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "independent_events",
+    "difficulty": 5,
+    "grade": 9,
+    "tags": [
+      "Project Euler",
+      "coin",
+      "PE#751"
+    ],
+    "source_url": "https://projecteuler.net/problem=751"
+  },
+  {
+    "source_id": 798,
+    "source": "projecteuler.net",
+    "title": "Card Stacking Game",
+    "text": "[Project Euler #798] Card Stacking Game\n\nTwo players play a game with a deck of cards which contains $s$ suits with each suit containing $n$ cards numbered from $1$ to $n$. Before the game starts, a set of cards (which may be empty) is picked from the deck and placed face-up on the table, with no overlap. These are called the visible cards. The players then make moves in turn. A move consists of choosing a card X from the rest of the deck and placing it face-up on top of a visible card Y, subject to the following restrictions: X and Y must be the same suit; the value of X must be larger than the value of Y. The card X then covers the card Y and replaces Y as a visible card. The player unable to make a valid move loses and play stops. Let $C(n, s)$ be the number of different initial sets of cards for which the first player will lose given best play for both players. For example, $C(3, 2) = 26$ and $C(13, 4) \\equiv 540318329 \\pmod {1\\,000\\,000\\,007}$. Find $C(10^7, 10^7)$. Give your answer modulo $1\\,000\\,000\\,007$.",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "probability_axioms",
+    "difficulty": 5,
+    "grade": 9,
+    "tags": [
+      "PE#798",
+      "card",
+      "Project Euler"
+    ],
+    "source_url": "https://projecteuler.net/problem=798"
+  },
+  {
+    "source_id": 803,
+    "source": "projecteuler.net",
+    "title": "Pseudorandom Sequence",
+    "text": "[Project Euler #803] Pseudorandom Sequence\n\nRand48 is a pseudorandom number generator used by some programming languages. It generates a sequence from any given integer $0 \\le a_0 < 2^{48}$ using the rule $a_n = (25214903917 \\cdot a_{n - 1} + 11) \\bmod 2^{48}$. Let $b_n = \\lfloor a_n / 2^{16} \\rfloor \\bmod 52$. The sequence $b_0, b_1, \\dots$ is translated to an infinite string $c = c_0c_1\\dots$ via the rule: $0 \\rightarrow$ a, $1\\rightarrow$ b, $\\dots$, $25 \\rightarrow$ z, $26 \\rightarrow$ A, $27 \\rightarrow$ B, $\\dots$, $51 \\rightarrow$ Z. For example, if we choose $a_0 = 123456$, then the string $c$ starts with: \"bQYicNGCY$\\dots$\". Moreover, starting from index $100$, we encounter the substring \"RxqLBfWzv\" for the first time. Alternatively, if $c$ starts with \"EULERcats$\\dots$\", then $a_0$ must be $78580612777175$. Now suppose that the string $c$ starts with \"PuzzleOne$\\dots$\". Find the starting index of the first occurrence of the substring \"LuckyText\" in $c$.",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "combinatorics",
+    "difficulty": 5,
+    "grade": 9,
+    "tags": [
+      "random",
+      "Project Euler",
+      "PE#803",
+      "choose"
+    ],
+    "source_url": "https://projecteuler.net/problem=803"
+  },
+  {
+    "source_id": 852,
+    "source": "projecteuler.net",
+    "title": "Coins in a Box",
+    "text": "[Project Euler #852] Coins in a Box\n\nThis game has a box of $N$ unfair coins and $N$ fair coins. Fair coins have probability 50% of landing heads while unfair coins have probability 75% of landing heads. The player begins with a score of 0 which may become negative during play. At each round the player randomly picks a coin from the box and guesses its type: fair or unfair. Before guessing they may toss the coin any number of times; however, each toss subtracts 1 from their score. The decision to stop tossing and make a guess can be made at any time. After guessing the player's score is increased by 20 if they are right and decreased by 50 if they are wrong. Then the coin type is revealed to the player and the coin is discarded. After $2N$ rounds the box will be empty and the game is over. Let $S(N)$ be the expected score of the player at the end of the game assuming that they play optimally in order to maximize their expected score. You are given $S(1) = 20.558591$ rounded to 6 digits after the decimal point. Find $S(50)$. Give your answer rounded to 6 digits after the decimal point.",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "random_variables",
+    "difficulty": 5,
+    "grade": 9,
+    "tags": [
+      "card",
+      "random",
+      "expected",
+      "PE#852",
+      "probability",
+      "Project Euler",
+      "coin"
+    ],
+    "source_url": "https://projecteuler.net/problem=852"
+  },
+  {
+    "source_id": 860,
+    "source": "projecteuler.net",
+    "title": "Gold and Silver Coin Game",
+    "text": "[Project Euler #860] Gold and Silver Coin Game\n\nGary and Sally play a game using gold and silver coins arranged into a number of vertical stacks, alternating turns. On Gary's turn he chooses a gold coin and removes it from the game along with any other coins sitting on top. Sally does the same on her turn by removing a silver coin. The first player unable to make a move loses. An arrangement is called fair if the person moving first, whether it be Gary or Sally, will lose the game if both play optimally. Define $F(n)$ to be the number of fair arrangements of $n$ stacks, all of size $2$. Different orderings of the stacks are to be counted separately, so $F(2) = 4$ due to the following four arrangements: You are also given $F(10) = 63594$. Find $F(9898)$. Give your answer modulo $989898989$",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "combinatorics",
+    "difficulty": 5,
+    "grade": 9,
+    "tags": [
+      "arrange",
+      "PE#860",
+      "choose",
+      "Project Euler",
+      "coin"
+    ],
+    "source_url": "https://projecteuler.net/problem=860"
+  },
+  {
+    "source_id": 862,
+    "source": "projecteuler.net",
+    "title": "Larger Digit Permutation",
+    "text": "[Project Euler #862] Larger Digit Permutation\n\nFor a positive integer $n$ define $T(n)$ to be the number of strictly larger integers which can be formed by permuting the digits of $n$. Leading zeros are not allowed and so for $n = 2302$ the total list of permutations would be: $2023,2032,2203,2230,\\mathbf{2302},2320,3022,32 02,3220$ giving $T(2302)=4$. Further define $S(k)$ to be the sum of $T(n)$ for all $k$-digit numbers $n$. You are given $S(3) = 1701$. Find $S(12)$.",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "combinatorics",
+    "difficulty": 5,
+    "grade": 9,
+    "tags": [
+      "permut",
+      "PE#862",
+      "Project Euler"
+    ],
+    "source_url": "https://projecteuler.net/problem=862"
+  },
+  {
+    "source_id": 863,
+    "source": "projecteuler.net",
+    "title": "Different Dice",
+    "text": "[Project Euler #863] Different Dice\n\nUsing only a six-sided fair dice and a five-sided fair dice, we would like to emulate an $n$-sided fair dice. For example, one way to emulate a 28-sided dice is to follow this procedure: Roll both dice, obtaining integers $1\\le p\\le 6$ and $1\\le q\\le 5$. Combine them using $r = 5(p-1) + q$ to obtain an integer $1\\le r\\le 30$. If $r\\le 28$, return the value $r$ and stop. Otherwise ($r$ being 29 or 30), roll both dice again, obtaining integers $1\\le s\\le 6$ and $1\\le t\\le 5$. Compute $u = 30(r-29) + 5(s-1) + t$ to obtain an integer $1\\le u\\le 60$. If $u>4$, return the value $((u-5)\\bmod 28) + 1$ and stop. Otherwise (with $1\\le u\\le 4$), roll the six-sided dice twice, obtaining integers $1\\le v\\le 6$ and $1\\le w\\le 6$. Compute $x = 36(u-1) + 6(v-1) + w$ to obtain an integer $1\\le x\\le 144$. If $x>4$, return the value $((x-5)\\bmod 28) + 1$ and stop. Otherwise (with $1\\le x\\le 4$), assign $u:=x$ and go back to step 7. The expected number of dice rolls in following this procedure is 2.142476 (rounded to 6 decimal places). Note that rolling both dice at the same time is still counted as two dice rolls. There exist other more complex procedures for emulating a 28-sided dice that entail a smaller average number of dice rolls. However, the above procedure has the attractive property that the sequence of dice rolled is predetermined: regardless of the outcome, it follows (D5,D6,D5,D6,D6,D6,D6,...), truncated wherever the process stops. In fact, amongst procedures for $n=28$ with this restriction, this one is optimal in the sense of minimising the expected number of rolls needed. Different values of $n$ will in general use different predetermined sequences. For example, for $n=8$, the sequence (D5,D5,D5,...) gives an optimal procedure, taking 2.083333... dice rolls on average. Define $R(n)$ to be the expected number of dice rolls for an optimal procedure for emulating an $n$-sided dice using only a five-sided and a six-sided dice, considering only those procedures where the sequence of dice rolled is predetermined. So, $R(8) \\approx 2.083333$ and $R(28) \\approx 2.142476$. Let $S(n) = \\displaystyle\\sum_{k=2}^n R(k)$. You are given that $S(30) \\approx 56.054622$. Find $S(1000)$. Give your answer rounded to 6 decimal places.",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "random_variables",
+    "difficulty": 5,
+    "grade": 9,
+    "tags": [
+      "PE#863",
+      "Project Euler",
+      "dice",
+      "expected"
+    ],
+    "source_url": "https://projecteuler.net/problem=863"
+  },
+  {
+    "source_id": 886,
+    "source": "projecteuler.net",
+    "title": "Coprime Permutations",
+    "text": "[Project Euler #886] Coprime Permutations\n\nA permutation of $\\{2,3,\\ldots,n\\}$ is a rearrangement of these numbers. A coprime permutation is a rearrangement such that all pairs of adjacent numbers are coprime. Let $P(n)$ be the number of coprime permutations of $\\{2,3,\\ldots,n\\}$. For example, $P(4)=2$ as there are two coprime permutations, $(2,3,4)$ and $(4,3,2)$. You are also given $P(10)=576$. Find $P(34)$ and give your answer modulo $83\\,456\\,729$.",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "combinatorics",
+    "difficulty": 5,
+    "grade": 9,
+    "tags": [
+      "permut",
+      "PE#886",
+      "Project Euler",
+      "arrange"
+    ],
+    "source_url": "https://projecteuler.net/problem=886"
+  },
+  {
+    "source_id": 895,
+    "source": "projecteuler.net",
+    "title": "Gold & Silver Coin Game II",
+    "text": "[Project Euler #895] Gold & Silver Coin Game II\n\nGary and Sally play a game using gold and silver coins arranged into a number of vertical stacks, alternating turns. On Gary's turn he chooses a gold coin and removes it from the game along with any other coins sitting on top. Sally does the same on her turn by removing a silver coin. The first player unable to make a move loses. An arrangement is called fair if the person moving first, whether it be Gary or Sally, will lose the game if both play optimally. An arrangement is called balanced if the number of gold and silver coins are equal. Define $G(m)$ to be the number of fair and balanced arrangements consisting of three non-empty stacks, each not exceeding $m$ in size. Different orderings of the stacks are to be counted separately, so $G(2)=6$ due to the following six arrangements: You are also given $G(5)=348$ and $G(20)=125825982708$. Find $G(9898)$ giving your answer modulo $989898989$.",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "combinatorics",
+    "difficulty": 5,
+    "grade": 9,
+    "tags": [
+      "PE#895",
+      "arrange",
+      "choose",
+      "Project Euler",
+      "coin"
+    ],
+    "source_url": "https://projecteuler.net/problem=895"
+  },
+  {
+    "source_id": 902,
+    "source": "projecteuler.net",
+    "title": "Permutation Powers",
+    "text": "[Project Euler #902] Permutation Powers\n\nA permutation $\\pi$ of $\\{1, \\dots, n\\}$ can be represented in one-line notation as $\\pi(1),\\ldots,\\pi(n) $. If all $n!$ permutations are written in lexicographic order then $\\textrm{rank}(\\pi)$ is the position of $\\pi$ in this 1-based list. For example, $\\text{rank}(2,1,3) = 3$ because the six permutations of $\\{1, 2, 3\\}$ in lexicographic order are: $$1, 2, 3\\quad 1, 3, 2 \\quad 2, 1, 3 \\quad 2, 3, 1 \\quad 3, 1, 2 \\quad 3, 2, 1$$ For a positive integer $m$, we define the following permutation of $\\{1, \\dots, n\\}$ with $n = \\frac{m(m+1)}2$: $$ \\begin{align} \\sigma(i) &= \\begin{cases} \\frac{k(k-1)}2 + 1 & \\textrm{if } i = \\frac{k(k + 1)}2\\textrm{ for }k\\in\\{1, \\dots, m\\};\\\\i + 1 & \\textrm{otherwise};\\end{cases}\\\\ \\tau(i) &= ((10^9 + 7)i \\bmod n) + 1\\\\ \\pi(i) &= \\tau^{-1}(\\sigma(\\tau(i))) \\end{align} $$ where $\\tau^{-1}$ is the inverse permutation of $\\tau$. Define $\\displaystyle P(m) = \\sum_{k=1}^{m!} \\text{rank}(\\pi^k)$, where $\\pi^k$ is the permutation arising from applying $\\pi$ $k$ times. For example, $P(2) = 4$, $P(3) = 780$ and $P(4) = 38810300$. Find $P(100)$. Give your answer modulo $(10^9 + 7)$.",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "combinatorics",
+    "difficulty": 5,
+    "grade": 9,
+    "tags": [
+      "permut",
+      "Project Euler",
+      "PE#902"
+    ],
+    "source_url": "https://projecteuler.net/problem=902"
+  },
+  {
+    "source_id": 903,
+    "source": "projecteuler.net",
+    "title": "Total Permutation Powers",
+    "text": "[Project Euler #903] Total Permutation Powers\n\nA permutation $\\pi$ of $\\{1, \\dots, n\\}$ can be represented in one-line notation as $\\pi(1),\\ldots,\\pi(n) $. If all $n!$ permutations are written in lexicographic order then $\\textrm{rank}(\\pi)$ is the position of $\\pi$ in this 1-based list. For example, $\\text{rank}(2,1,3) = 3$ because the six permutations of $\\{1, 2, 3\\}$ in lexicographic order are: $$1, 2, 3\\quad 1, 3, 2 \\quad 2, 1, 3 \\quad 2, 3, 1 \\quad 3, 1, 2 \\quad 3, 2, 1$$ Let $Q(n)$ be the sum $\\sum_{\\pi}\\sum_{i = 1}^{n!} \\text{rank}(\\pi^i)$, where $\\pi$ ranges over all permutations of $\\{1, \\dots, n\\}$, and $\\pi^i$ is the permutation arising from applying $\\pi$ $i$ times. For example, $Q(2) = 5$, $Q(3) = 88$, $Q(6) = 133103808$ and $Q(10) \\equiv 468421536 \\pmod {10^9 + 7}$. Find $Q(10^6)$. Give your answer modulo $(10^9 + 7)$.",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "combinatorics",
+    "difficulty": 5,
+    "grade": 9,
+    "tags": [
+      "permut",
+      "PE#903",
+      "Project Euler"
+    ],
+    "source_url": "https://projecteuler.net/problem=903"
+  },
+  {
+    "source_id": 916,
+    "source": "projecteuler.net",
+    "title": "Restricted Permutations",
+    "text": "[Project Euler #916] Restricted Permutations\n\nLet $P(n)$ be the number of permutations of $\\{1,2,3,\\ldots,2n\\}$ such that: 1. There is no ascending subsequence with more than $n+1$ elements, and 2. There is no descending subsequence with more than two elements. Note that subsequences need not be contiguous. For example, the permutation $(4,1,3,2)$ is not counted because it has a descending subsequence of three elements: $(4,3,2)$. You are given $P(2)=13$ and $P(10) \\equiv 45265702 \\pmod{10^9 + 7}$. Find $P(10^8)$ and give your answer modulo $10^9 + 7$.",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "combinatorics",
+    "difficulty": 5,
+    "grade": 9,
+    "tags": [
+      "permut",
+      "Project Euler",
+      "PE#916"
+    ],
+    "source_url": "https://projecteuler.net/problem=916"
+  },
+  {
+    "source_id": 924,
+    "source": "projecteuler.net",
+    "title": "Larger Digit Permutation II",
+    "text": "[Project Euler #924] Larger Digit Permutation II\n\nLet $B(n)$ be the smallest number larger than $n$ that can be formed by rearranging digits of $n$, or $0$ if no such number exists. For example, $B(245) = 254$ and $B(542) = 0$. Define $a_0 = 0$ and $a_n = a_{n - 1}^2 + 2$ for $n>0$. Let $\\displaystyle U(N) = \\sum_{n = 1}^N B(a_n)$. You are given $U(10) \\equiv 543870437 \\pmod{10^9+7}$. Find $U(10^{16})$. Give your answer modulo $10^9 + 7$.",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "combinatorics",
+    "difficulty": 5,
+    "grade": 9,
+    "tags": [
+      "permut",
+      "Project Euler",
+      "PE#924"
+    ],
+    "source_url": "https://projecteuler.net/problem=924"
+  },
+  {
+    "source_id": 925,
+    "source": "projecteuler.net",
+    "title": "Larger Digit Permutation III",
+    "text": "[Project Euler #925] Larger Digit Permutation III\n\nLet $B(n)$ be the smallest number larger than $n$ that can be formed by rearranging digits of $n$, or $0$ if no such number exists. For example, $B(245) = 254$ and $B(542) = 0$. Define $\\displaystyle T(N) = \\sum_{n=1}^N B(n^2)$. You are given $T(10)=270$ and $T(100)=335316$. Find $T(10^{16})$. Give your answer modulo $10^9 + 7$.",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "combinatorics",
+    "difficulty": 5,
+    "grade": 9,
+    "tags": [
+      "permut",
+      "Project Euler",
+      "PE#925"
+    ],
+    "source_url": "https://projecteuler.net/problem=925"
+  },
+  {
+    "source_id": 941,
+    "source": "projecteuler.net",
+    "title": "de Bruijn's Combination Lock",
+    "text": "[Project Euler #941] de Bruijn's Combination Lock\n\nde Bruijn has a digital combination lock with $k$ buttons numbered $0$ to $k-1$ where $k \\le 10$. The lock opens when the last $n$ buttons pressed match the preset combination. Unfortunately he has forgotten the combination. He creates a sequence of these digits which contains every possible combination of length $n$. Then by pressing the buttons in this order he is sure to open the lock. Consider all sequences of shortest possible length that contains every possible combination of the digits. Denote by $C(k, n)$ the lexicographically smallest of these. For example, $C(3, 2) = $ 0010211220. Define the sequence $a_n$ by $a_0=0$ and $$a_n=(920461 a_{n-1}+800217387569)\\bmod 10^{12} \\text{ for }\\ n > 0$$ Interpret each $a_n$ as a $12$-digit combination, adding leading zeros for any $a_n$ with less than $12$ digits. Given a positive integer $N$, we are interested in the order the combinations $a_1,\\dots,a_N$ appear in $C(10,12)$. Denote by $p_n$ the place , numbered $1,\\dots,N$, in which $a_n$ appears out of $a_1,\\dots,a_N$. Define $\\displaystyle F(N)=\\sum_{n=1}^Np_na_n$. For example, the combination $a_1=800217387569$ is entered before $a_2=696996536878$. Therefore: $$F(2)=1\\cdot800217387569 + 2\\cdot696996536878 = 2194210461325$$ You are also given $F(10)=32698850376317$. Find $F(10^7)$. Give your answer modulo $1234567891$.",
+    "answer": "",
+    "solution": "",
+    "topic_hint": "combinatorics",
+    "difficulty": 5,
+    "grade": 9,
+    "tags": [
+      "Project Euler",
+      "combinat",
+      "PE#941"
+    ],
+    "source_url": "https://projecteuler.net/problem=941"
+  }
+]

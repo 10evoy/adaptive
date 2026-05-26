@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+{% block title %}Задачи — Adaptive Learning{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h4 class="mb-0"><i class="bi bi-list-task"></i> Задачи</h4>
+  <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addTaskModal">
+    <i class="bi bi-plus-lg"></i> Добавить задачу
+  </button>
+</div>
+
+<!-- Фильтры -->
+<div class="mb-3 d-flex gap-2 flex-wrap">
+  <a href="/ui/tasks" class="btn btn-sm {% if not filter %}btn-dark{% else %}btn-outline-secondary{% endif %}">Все</a>
+  <a href="/ui/tasks?filter=pending" class="btn btn-sm {% if filter=='pending' %}btn-warning{% else %}btn-outline-warning{% endif %}">
+    На проверке {% if pending_count %}<span class="badge bg-danger">{{ pending_count }}</span>{% endif %}
+  </a>
+  <a href="/ui/tasks?filter=approved" class="btn btn-sm {% if filter=='approved' %}btn-success{% else %}btn-outline-success{% endif %}">Одобренные</a>
+  {% for t in topics %}
+  <a href="/ui/tasks?topic_id={{ t.id }}" class="btn btn-sm {% if topic_filter==t.id %}btn-info{% else %}btn-outline-info{% endif %}">
+    {{ t.name }}
+  </a>
+  {% endfor %}
+</div>
+
+{% if tasks %}
+<div class="card">
+  <table class="table table-hover mb-0">
+    <thead class="table-light">
+      <tr>
+        <th>#</th>
+        <th>Задача</th>
+        <th>Тема</th>
+        <th>Сложность</th>
+        <th>Навыки</th>
+        <th>Статус</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for task in tasks %}
+      <tr>
+        <td class="text-muted small">{{ task.id }}</td>
+        <td style="max-width:300px">
+          <div class="text-truncate" title="{{ task.text }}">{{ task.text[:80] }}{% if task.text|length > 80 %}…{% endif %}</div>
+          {% if task.answer %}
+          <div class="text-muted small">Ответ: {{ task.answer[:40] }}</div>
+          {% endif %}
+        </td>
+        <td class="small">{{ task.topic_id or '—' }}</td>
+        <td>
+          {% if task.difficulty %}
+          <span class="badge bg-secondary">{{ task.difficulty }}/5</span>
+          {% else %}—{% endif %}
+        </td>
+        <td style="max-width:150px">
+          {% for skill in (task.skills or [])[:2] %}
+          <span class="badge bg-light text-dark border small">{{ skill[:20] }}</span>
+          {% endfor %}
+          {% if task.skills and task.skills|length > 2 %}
+          <span class="text-muted small">+{{ task.skills|length - 2 }}</span>
+          {% endif %}
+        </td>
+        <td>
+          {% if task.is_approved %}
+            <span class="badge bg-success">✓ Одобрена</span>
+          {% elif task.needs_review %}
+            <span class="badge bg-warning text-dark">⚠ Проверка</span>
+          {% else %}
+            <span class="badge bg-secondary">Черновик</span>
+          {% endif %}
+          {% if task.ai_confidence %}
+          <div class="text-muted small">ИИ: {{ (task.ai_confidence * 100)|int }}%</div>
+          {% endif %}
+        </td>
+        <td class="text-nowrap">
+          <a href="/ui/tasks/{{ task.id }}" class="btn btn-sm btn-outline-primary py-0">
+            <i class="bi bi-eye"></i>
+          </a>
+          {% if not task.is_approved %}
+          <form method="post" action="/ui/tasks/{{ task.id }}/annotate" class="d-inline">
+            <button type="submit" class="btn btn-sm btn-outline-secondary py-0" title="ИИ-разметка">
+              <i class="bi bi-robot"></i>
+            </button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="card p-5 text-center text-muted">
+  <i class="bi bi-list-task fs-1 mb-2"></i>
+  <p>Нет задач. Добавьте первую!</p>
+</div>
+{% endif %}
+
+<!-- Модальное окно: добавить задачу -->
+<div class="modal fade" id="addTaskModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <form method="post" action="/ui/tasks">
+        <div class="modal-header">
+          <h5 class="modal-title">Новая задача</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-2">
+            <label class="form-label small">Текст задачи <span class="text-danger">*</span></label>
+            <textarea name="text" class="form-control form-control-sm" rows="3" required
+                      placeholder="Условие задачи..."></textarea>
+          </div>
+          <div class="mb-2">
+            <label class="form-label small">Правильный ответ</label>
+            <input type="text" name="answer" class="form-control form-control-sm" placeholder="Ответ">
+          </div>
+          <div class="row g-2">
+            <div class="col-6">
+              <label class="form-label small">Тема</label>
+              <select name="topic_id" class="form-select form-select-sm">
+                <option value="">— не указана —</option>
+                {% for t in topics %}
+                <option value="{{ t.id }}">{{ t.name }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-6">
+              <label class="form-label small">Сложность (1–5)</label>
+              <select name="difficulty" class="form-select form-select-sm">
+                <option value="">— авто —</option>
+                <option value="1">1 — очень лёгкая</option>
+                <option value="2">2 — лёгкая</option>
+                <option value="3">3 — средняя</option>
+                <option value="4">4 — сложная</option>
+                <option value="5">5 — очень сложная</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Отмена</button>
+          <button type="submit" class="btn btn-primary btn-sm">Создать</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

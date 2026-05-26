@@ -1,0 +1,520 @@
+% ============================================================
+% Презентация ВКР — Магистерская диссертация
+% Автор: Домбровский Глеб Алексеевич
+% Тема: Модель построения и реализации индивидуальных
+%       образовательных траекторий обучения школьников
+%       7-9 классов теории вероятностей с использованием
+%       технологий ИИ
+% ============================================================
+\documentclass[14pt,aspectratio=169]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta, shapes.geometric, calc, shapes.symbols}
+\usepackage{booktabs,array}
+
+% --------- Тема и цвета ---------
+\usetheme{Madrid}
+\usecolortheme{seahorse}
+
+\definecolor{accentblue}{RGB}{30,80,150}
+\definecolor{accentorange}{RGB}{220,120,30}
+\definecolor{accentgreen}{RGB}{40,130,80}
+\definecolor{lightgray}{RGB}{240,240,245}
+
+\setbeamercolor{frametitle}{fg=white,bg=accentblue}
+\setbeamercolor{title}{fg=accentblue}
+\setbeamercolor{structure}{fg=accentblue}
+\setbeamercolor{block title}{fg=white,bg=accentblue}
+\setbeamercolor{block body}{bg=lightgray}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\color{accentblue}\textbullet}
+\setbeamertemplate{itemize subitem}{\color{accentorange}\textendash}
+
+% Подвал: автор / тема / номер
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=.33\paperwidth,ht=2.5ex,dp=1ex,left]{author in head/foot}%
+      \hspace*{1ex}\insertshortauthor%
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.5\paperwidth,ht=2.5ex,dp=1ex,center]{title in head/foot}%
+      \insertshorttitle%
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.17\paperwidth,ht=2.5ex,dp=1ex,right]{date in head/foot}%
+      \insertframenumber/\inserttotalframenumber\hspace*{1ex}%
+    \end{beamercolorbox}}%
+}
+
+% --------- Метаданные ---------
+\title[ИОТ обучения теории вероятностей и статистике]{Построение и реализация индивидуальных траекторий обучения школьников 7--9 классов теории вероятностей и статистике с использованием технологий искусственного интеллекта}
+\author[Домбровский Г.А.]{Домбровский Глеб Алексеевич}
+\institute[МПГУ]{Московский Педагогический Государственный Университет\\
+Научный руководитель: \textbf{Алфимова А.С.},\\ доцент, кандидат педагогических наук}
+\date{Москва --- \the\year}
+
+\begin{document}
+
+% ============================================================
+% Слайд 1. Титульный
+% ============================================================
+\begin{frame}[plain]
+  \begin{center}
+    {\footnotesize\textbf{ВЫПУСКНАЯ КВАЛИФИКАЦИОННАЯ РАБОТА}\\(магистерская диссертация)}\\[0.4cm]
+    \rule{0.85\textwidth}{0.4pt}\\[0.3cm]
+    {\color{accentblue}\large\textbf{Построение и реализация индивидуальных траекторий обучения школьников 7--9 классов теории вероятностей и статистике с использованием технологий искусственного интеллекта}}\\[0.3cm]
+    \rule{0.85\textwidth}{0.4pt}\\[0.6cm]
+  \end{center}
+  \begin{flushright}\small
+    \begin{tabular}{rl}
+      \textbf{Выполнил:} & Домбровский Глеб Алексеевич \\[2pt]
+      \textbf{Научный руководитель:} & Алфимова Анастасия Сергеевна, \\
+                                    & доцент, кандидат педагогических наук \\[2pt]
+      \textbf{Направление подготовки:} & Педагогическое образование \\[2pt]
+      \textbf{Год защиты:} & \the\year \\
+    \end{tabular}
+  \end{flushright}
+  \vfill
+  \begin{center}\footnotesize Московский Педагогический Государственный Университет\end{center}
+\end{frame}
+
+% ============================================================
+% Слайд 2. Актуальность
+% ============================================================
+\begin{frame}{Актуальность исследования}
+  \small
+  ФГОС ООО закрепляет принцип индивидуализации, однако классно-урочная система (25--30 учеников) объективно ограничивает дифференцированную работу. Особую сложность представляет раздел \textbf{<<Теория вероятностей и математическая статистика>>} в 7--9 классах: высокая абстрактность понятий и большая дисперсия подготовки учащихся.
+
+  \vspace{0.3cm}
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \begin{block}{\centering Социальный запрос}
+        \footnotesize Требования ФГОС к индивидуализации; необходимость работы с каждым учеником в массовой школе.
+      \end{block}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \begin{block}{\centering Научный интерес}
+        \footnotesize Концепция ИОТ теоретически разработана (Хуторской, Якиманская, Александрова), но практических инструментов недостаточно.
+      \end{block}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \begin{block}{\centering Практическая необходимость}
+        \footnotesize Развитие технологий ИИ (LLM, BKT) открывает новые возможности персонализации обучения математике.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================
+% Слайд 3. Противоречие и проблема
+% ============================================================
+\begin{frame}{Противоречие и проблема исследования}
+  \begin{block}{Противоречие}
+    Между \textbf{требованием ФГОС} к индивидуализации обучения теории вероятностей в 7--9 классах и \textbf{отсутствием практически применимых инструментов} построения ИОТ в условиях массовой школы.
+  \end{block}
+
+  \vspace{0.4cm}
+
+  \begin{block}{Проблема исследования}
+    Какова модель построения индивидуальных образовательных траекторий, использующая технологии ИИ (большие языковые модели и байесовское отслеживание знаний), которая обеспечит \textbf{практическую реализуемость} принципа индивидуализации при изучении теории вероятностей и математической статистики в 7--9 классах?
+  \end{block}
+\end{frame}
+
+% ============================================================
+% Слайд 4. Методологический аппарат
+% ============================================================
+\begin{frame}{Методологический аппарат исследования}
+  \footnotesize
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{\textcolor{white}{\textbf{1.}}~Объект}
+        Процесс обучения теории вероятностей и математической статистики учащихся 7--9 классов.
+      \end{block}
+      \begin{block}{\textcolor{white}{\textbf{2.}}~Предмет}
+        Модель построения и реализации ИОТ при изучении теории вероятностей в 7--9 классах с применением технологий ИИ.
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{\textcolor{white}{\textbf{3.}}~Цель}
+        Разработать модель и программный инструмент построения ИОТ при изучении теории вероятностей и математической статистики в 7--9 классах.
+      \end{block}
+      \begin{block}{\textcolor{white}{\textbf{4.}}~Методы}
+        \emph{Теоретические:} анализ литературы, моделирование. \emph{Эмпирические:} проектирование, программная реализация, апробация.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================
+% Слайд 5. Гипотеза
+% ============================================================
+\begin{frame}{Гипотеза исследования}
+  \small
+  \textit{Если при обучении теории вероятностей и математической статистике учащихся 7--9 классов применять ИОТ на основе байесовской модели знаний и технологий ИИ, то это обеспечит более высокий уровень освоения учебного материала по сравнению с традиционным линейным подходом.}
+
+  \vspace{0.4cm}
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \begin{block}{\centering 1. BKT-модель}
+        \footnotesize Байесовское отслеживание знаний даёт точную диагностику освоения каждого навыка.
+      \end{block}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \begin{block}{\centering 2. Граф зависимостей}
+        \footnotesize Граф 15 тем обеспечивает методически обоснованную последовательность.
+      \end{block}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \begin{block}{\centering 3. AI + HITL}
+        \footnotesize LLM AliceVLM размечает задачи и оценивает ответы под контролем учителя.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================
+% Слайд 6. Задачи исследования
+% ============================================================
+\begin{frame}{Задачи исследования}
+  \footnotesize
+  \begin{enumerate}
+    \item Проанализировать психолого-педагогическую литературу по индивидуализации обучения математике и построению ИОТ.
+    \item Изучить возможности технологий ИИ для персонализации образовательного процесса.
+    \item Разработать модель знаний учащихся на основе \textbf{байесовского отслеживания знаний (BKT)} применительно к курсу теории вероятностей 7--9 класса.
+    \item Создать базу учебных задач с автоматической разметкой по темам, уровням сложности и навыкам.
+    \item Реализовать алгоритм \textbf{адаптивного подбора заданий} с учётом индивидуального вектора навыков и графа зависимостей тем.
+    \item Провести апробацию разработанной модели и оценить её эффективность.
+  \end{enumerate}
+\end{frame}
+
+% ============================================================
+% Слайд 7. Сравнительный анализ подходов (Глава 1)
+% ============================================================
+\begin{frame}{Глава 1. Сравнительный анализ подходов к обучению}
+  \scriptsize
+  \begin{table}
+    \begin{tabular}{|p{3.2cm}|p{2.2cm}|p{2.2cm}|p{2.6cm}|}
+      \hline
+      \rowcolor{accentblue!20}
+      \textbf{Критерий} & \textbf{Линейное} & \textbf{Дифференц.} & \textbf{Адаптивное} \\
+      \hline
+      Учёт индив. особенностей & Нет & Частично (группа) & \textbf{Полностью} \\
+      \hline
+      Скорость обратной связи & Дни & Дни & \textbf{Мгновенная} \\
+      \hline
+      Работа в ЗБР & Среднего ученика & Средней группы & \textbf{Каждого ученика} \\
+      \hline
+      Нагрузка на учителя & Минимальная & Высокая & \textbf{Минимальная} \\
+      \hline
+      Отслеживание прогресса & Ограниченное & Частичное & \textbf{Вектор навыков} \\
+      \hline
+    \end{tabular}
+  \end{table}
+  \vspace{0.2cm}
+  \textbf{Вывод:} адаптивный подход превосходит альтернативные по ключевым критериям. Эмпирические исследования: прирост 12--20\% по математике [Tong et al.\ 2025; Serrano et al.\ 2025; Kretzschmar et al.\ 2024].
+\end{frame}
+
+% ============================================================
+% Слайд 8. Глава 2. Архитектура модели
+% ============================================================
+\begin{frame}{Глава 2. Архитектура разработанной модели}
+  \footnotesize
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \textbf{Пять компонентов системы:}
+      \begin{enumerate}
+        \item \textbf{База знаний} --- темы и задачи с педагогической разметкой.
+        \item \textbf{Профили учащихся} --- начальный и текущий векторы навыков.
+        \item \textbf{Адаптивный генератор} --- подбор заданий в ЗБР.
+        \item \textbf{ИИ-сервисы} --- AliceVLM (LangChain) для разметки и оценки.
+        \item \textbf{Дашборд учителя} --- мониторинг и педагогический контроль (HITL).
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \centering
+      \begin{tikzpicture}[
+          node distance=0.4cm,
+          box/.style={rectangle, rounded corners, draw=accentblue, fill=accentblue!10,
+                      text width=3.0cm, align=center, font=\scriptsize, minimum height=0.7cm}
+        ]
+        \node[box] (b1) {База знаний};
+        \node[box, below=of b1] (b2) {Профили учащихся};
+        \node[box, below=of b2, fill=accentorange!20, draw=accentorange] (b3) {Адаптивный генератор};
+        \node[box, below=of b3] (b4) {ИИ-сервисы (AliceVLM)};
+        \node[box, below=of b4, fill=accentgreen!20, draw=accentgreen] (b5) {Дашборд учителя (HITL)};
+        \draw[->,thick,accentblue] (b1) -- (b3);
+        \draw[->,thick,accentblue] (b2) -- (b3);
+        \draw[->,thick,accentorange] (b3) -- (b4);
+        \draw[<->,thick,accentgreen] (b4) -- (b5);
+        \draw[<->,thick,accentgreen] (b2.east) to[bend left=60] (b5.east);
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================
+% Слайд 9. BKT — модель знаний
+% ============================================================
+\begin{frame}{Байесовская модель отслеживания знаний (BKT)}
+  \footnotesize
+  Знание учащегося --- скрытое бинарное состояние; вероятность освоения навыка обновляется после каждого ответа [Corbett, Anderson, 1994].
+
+  \vspace{0.2cm}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \textbf{Параметры модели:}
+      \begin{itemize}\itemsep1pt
+        \item $P(L_0)$ --- начальная вероятность знания;
+        \item $P(T)=0{,}3$ --- вероятность обучения;
+        \item $P(G)=0{,}2$ --- вероятность угадывания;
+        \item $P(S)=0{,}1$ --- вероятность ошибки.
+        \item Порог освоения: $P(L_n)\geq 0{,}8$.
+      \end{itemize}
+      \textbf{Адаптация по сложности} $d\in\{1..5\}$:
+      \[ P(T)_{\text{адапт}} = P(T)\cdot(0{,}5 + 0{,}1\,d) \]
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \textbf{Обновление при правильном ответе:}
+      \[ P(L_n\mid +) = \frac{P(L_{n-1})(1-P(S))}{P(L_{n-1})(1-P(S))+(1-P(L_{n-1}))P(G)} \]
+
+      \textbf{Учёт обучения:}
+      \[ P(L_n) = P(L_n\mid \text{ответ}) + (1-P(L_n\mid \text{ответ}))\cdot P(T) \]
+
+      \vspace{0.1cm}
+      \textbf{Пример:} $0{,}40 \xrightarrow{d=3,\,+} \mathbf{0{,}81}$ — навык освоен.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================
+% Слайд 10. Граф зависимостей тем
+% ============================================================
+\begin{frame}{Граф зависимостей 15 тем курса (по Высоцкому--Ященко)}
+  \centering
+  \begin{tikzpicture}[
+      node distance=0.35cm and 0.5cm,
+      topic/.style={rectangle, rounded corners=2pt, draw=black!60,
+                    text width=2.6cm, align=center, font=\tiny, inner sep=2pt, minimum height=0.55cm},
+      g7/.style={topic, fill=blue!15, draw=blue!50},
+      g8/.style={topic, fill=green!15, draw=green!50},
+      g9/.style={topic, fill=orange!15, draw=orange!60},
+      ->, >=Stealth, thick
+    ]
+    \node[g7] (T1) {T1. Таблицы и диаграммы};
+    \node[g7, below=of T1] (T2) {T2. Описат. статистика};
+    \node[g7, right=1.5cm of T1] (T3) {T3. Случайные события};
+    \node[g7, below=of T3] (T4) {T4. Перебор вариантов};
+
+    \node[g8, below=of T2] (T5) {T5. Взвеш. среднее};
+    \node[g8, below=of T4] (T6) {T6. Множества и комбинаторика};
+    \node[g8, below=0.5cm of $(T5)!0.5!(T6)$] (T7) {T7. Классическая вероятность};
+    \node[g8, below=of T7] (T8) {T8. Операции над событиями};
+    \node[g8, below=of T8] (T9) {T9. Независ. события};
+
+    \node[g9, right=1.0cm of T6] (T10) {T10. Комбинаторика};
+    \node[g9, below=0.7cm of $(T9)!0.5!(T10)$] (T11) {T11. Аксиоматика};
+    \node[g9, below left=0.6cm and 0cm of T11] (T12) {T12. Условная вероятность};
+    \node[g9, below right=0.0cm and 0cm of T11] (T13) {T13. СВ и $M(X)$};
+    \node[g9, below=of T13] (T14) {T14. Дисперсия};
+    \node[g9, below=0.7cm of $(T12)!0.5!(T14)$] (T15) {T15. Анализ данных};
+
+    \draw (T1)--(T2); \draw (T2)--(T5); \draw (T3)--(T4); \draw (T3)--(T7);
+    \draw (T4)--(T6); \draw (T6)--(T7); \draw (T6)--(T10);
+    \draw (T7)--(T8); \draw (T8)--(T9); \draw (T8)--(T11); \draw (T9)--(T11);
+    \draw (T10)--(T11); \draw (T11)--(T12); \draw (T11)--(T13);
+    \draw (T12)--(T15); \draw (T13)--(T14); \draw (T14)--(T15);
+  \end{tikzpicture}
+
+  \vspace{0.1cm}
+  {\tiny\textcolor{blue!70}{\rule{1ex}{1ex}}~7 класс \quad
+  \textcolor{green!60!black}{\rule{1ex}{1ex}}~8 класс \quad
+  \textcolor{orange}{\rule{1ex}{1ex}}~9 класс \quad — DAG: $t_i\to t_j$ означает, что $t_i$ — предпосылка $t_j$.}
+\end{frame}
+
+% ============================================================
+% Слайд 11. Алгоритм адаптивного подбора
+% ============================================================
+\begin{frame}{Алгоритм адаптивного подбора заданий}
+  \footnotesize
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \textbf{Выбор темы (ЗБР Л.С.\,Выготского):}
+      \begin{enumerate}\itemsep2pt
+        \item Отбор \emph{доступных} тем (предпосылки $\geq 0{,}8$).
+        \item Исключение освоенных тем.
+        \item Выбор темы с \textbf{минимальным средним уровнем} навыков.
+        \item Приоритет — top-3 слабых навыков.
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \textbf{Целевая сложность задания:}
+      \begin{table}\centering\scriptsize
+        \begin{tabular}{cc}
+          \toprule
+          Ср. уровень & Сложность \\
+          \midrule
+          $<0{,}3$        & 1 (ознакомит.) \\
+          $0{,}3$--$0{,}6$ & 2 (базовая) \\
+          $0{,}6$--$0{,}8$ & 3 (средняя) \\
+          $\geq 0{,}8$    & 4 (повыш.) \\
+          \bottomrule
+        \end{tabular}
+      \end{table}
+    \end{column}
+  \end{columns}
+  \vspace{0.2cm}
+  \begin{block}{Принцип <<human-in-the-loop>> (HITL)}
+    \scriptsize Учитель верифицирует: (1) ИИ-разметку задач, (2) оценки ответов, (3) корректирует профили учащихся.
+  \end{block}
+\end{frame}
+
+% ============================================================
+% Слайд 12. Глава 3. Программная реализация
+% ============================================================
+\begin{frame}{Глава 3. Программная реализация и апробация}
+  \footnotesize
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \textbf{Технологический стек:}
+      \begin{itemize}\itemsep1pt
+        \item Python + FastAPI (REST API)
+        \item Реляционная БД (профили, задачи, история)
+        \item LangChain + AliceVLM (LLM)
+        \item Веб-дашборд для учителя
+      \end{itemize}
+      \vspace{0.15cm}
+      \textbf{База задач:} 15 тем по учебнику Высоцкого--Ященко [23], 1--5 уровней сложности, авторазметка через LLM с подтверждением учителя.
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \textbf{Полный цикл работы (на примере):}
+      \begin{enumerate}\itemsep1pt
+        \item Учитель добавляет задачу.
+        \item AliceVLM размечает: тема, сложность, навыки, $confidence=0{,}94$.
+        \item Алгоритм выбирает задачу для ученика.
+        \item Ученик отвечает; LLM оценивает.
+        \item BKT обновляет вектор навыков.
+        \item Учитель верифицирует (HITL).
+      \end{enumerate}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================
+% Слайд 13. Пример работы системы
+% ============================================================
+\begin{frame}{Пример: задача про Мишу (тема T13, $M(X)=np$)}
+  \scriptsize
+  \textit{В тесте из 16 задач каждая имеет 4 варианта ответа, верный — один. Миша выбирает наугад. Найти ожидаемое число угаданных ответов.}\\
+  $\Rightarrow X\sim$ Бернулли, $n=16$, $p=1/4$, $\;M(X)=np=\mathbf{4}$.
+
+  \vspace{0.2cm}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \textbf{Сценарий А: Иванов А.\ ответил верно}
+      \begin{table}\centering\tiny
+        \begin{tabular}{lcc}
+          \toprule
+          Навык & $s^{\text{до}}$ & $s^{\text{после}}$ \\
+          \midrule
+          Вычисление $M(X)$ & 0,18 & \textbf{0,60} \\
+          Формула $M(X)=np$ & 0,12 & \textbf{0,41} \\
+          Распознавание СВ & 0,45 & \textbf{0,62} \\
+          \bottomrule
+        \end{tabular}
+      \end{table}
+      $\Rightarrow$ след.\ задача — сложность \textbf{3}.
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \textbf{Сценарий Б: Петров В.\ ответил неверно} ($16\cdot 4=64$)
+      \begin{table}\centering\tiny
+        \begin{tabular}{lcc}
+          \toprule
+          Навык & $s^{\text{до}}$ & $s^{\text{после}}$ \\
+          \midrule
+          Вычисление $M(X)$ & 0,18 & \textbf{0,23} \\
+          \bottomrule
+        \end{tabular}
+      \end{table}
+      $\Rightarrow$ система <<откатывается>>: даёт более простую задачу на $M(X)=\sum x_i p_i$.
+    \end{column}
+  \end{columns}
+  \vspace{0.15cm}
+  \textbf{Реакция системы — не штраф, а адаптация под ЗБР.}
+\end{frame}
+
+% ============================================================
+% Слайд 14. Критерии эффективности
+% ============================================================
+\begin{frame}{Критерии оценки эффективности}
+  \scriptsize
+  \begin{table}
+    \begin{tabular}{|p{3.4cm}|p{4.0cm}|p{4.5cm}|}
+      \hline
+      \rowcolor{accentblue!20}
+      \textbf{Критерий} & \textbf{Компонент модели} & \textbf{Механизм влияния} \\
+      \hline
+      Средний прирост навыков $\overline{\Delta s}$ & BKT + адаптивный подбор & Точная диагностика + ЗБР \\
+      \hline
+      Доля освоенных навыков $R$ & Граф зависимостей & Предотвращение пробелов \\
+      \hline
+      Эффективность по времени & Адаптивная сложность & Исключение неинформативных заданий \\
+      \hline
+      Равномерность прогресса $D$ & Вектор навыков + приоритизация & Фокус на слабых навыках \\
+      \hline
+      Вовлечённость & Адаптивная сложность + HITL & Баланс сложности и обратной связи \\
+      \hline
+    \end{tabular}
+  \end{table}
+  \vspace{0.15cm}
+  \[ \overline{\Delta s} = \tfrac{1}{n}\sum_{i=1}^{n}\!\bigl(s_i^{\text{current}}-s_i^{\text{initial}}\bigr); \qquad
+     R = \frac{|\{i : s_i^{\text{current}}\geq 0{,}8\}|}{n}\cdot 100\% \]
+\end{frame}
+
+% ============================================================
+% Слайд 15. Положения, выносимые на защиту
+% ============================================================
+\begin{frame}{Положения, выносимые на защиту}
+  \footnotesize
+  \begin{enumerate}\itemsep4pt
+    \item \textbf{Модель знаний учащегося} на основе байесовского отслеживания (BKT) с разделением начального и текущего векторов навыков, обеспечивающая объективное измерение прироста $\Delta s_i$.
+    \item \textbf{Граф зависимостей 15 тем} курса теории вероятностей и математической статистики 7--9 класса, согласованный с примерной рабочей программой [2] и учебником Высоцкого--Ященко [23].
+    \item \textbf{Алгоритм адаптивного подбора заданий}, реализующий принцип работы в зоне ближайшего развития через выбор темы с минимальным средним уровнем и адаптивную сложность.
+    \item \textbf{Принцип <<human-in-the-loop>>} (HITL) на трёх уровнях педагогического контроля как педагогически ответственный способ применения ИИ в обучении.
+    \item \textbf{Программная реализация} (FastAPI + AliceVLM + LangChain), подтверждающая техническую осуществимость модели и интегрируемость в реальный учебный процесс.
+  \end{enumerate}
+\end{frame}
+
+% ============================================================
+% Слайд 16. Заключение
+% ============================================================
+\begin{frame}{Заключение}
+  \footnotesize
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \begin{block}{\centering Цель достигнута}
+        \scriptsize Разработана модель и программный инструмент построения ИОТ при изучении теории вероятностей в 7--9 классах с применением технологий ИИ.
+      \end{block}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \begin{block}{\centering Задачи решены}
+        \scriptsize Все 6 задач исследования выполнены: от анализа литературы (23 источника) до программной реализации и апробации.
+      \end{block}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \begin{block}{\centering Перспективы}
+        \scriptsize Сравнительный эксперимент с контрольной группой; персонализация параметров BKT; расширение на другие разделы математики.
+      \end{block}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.6cm}
+  \begin{center}
+    {\Large\color{accentblue}\textbf{Благодарю за внимание!}}\\[0.3cm]
+    \footnotesize Готов ответить на вопросы комиссии
+  \end{center}
+\end{frame}
+
+\end{document}

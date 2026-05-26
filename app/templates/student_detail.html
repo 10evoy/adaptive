@@ -1,0 +1,215 @@
+{% extends "base.html" %}
+{% block title %}{{ student.first_name or '' }} {{ student.last_name or student.anon_hash[:8] }} — Adaptive Learning{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb" class="mb-3">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/ui/students">Ученики</a></li>
+    <li class="breadcrumb-item active">{{ student.first_name or '' }} {{ student.last_name or student.anon_hash[:8] }}</li>
+  </ol>
+</nav>
+
+<div class="row g-3">
+  <!-- Профиль -->
+  <div class="col-md-4">
+    <div class="card p-3 mb-3">
+      <h6 class="mb-3"><i class="bi bi-person-circle"></i> Профиль</h6>
+      <dl class="row mb-0 small">
+        <dt class="col-5 text-muted">ID</dt>
+        <dd class="col-7">{{ student.id }}</dd>
+        <dt class="col-5 text-muted">Имя</dt>
+        <dd class="col-7">{{ student.first_name or '—' }} {{ student.last_name or '' }}</dd>
+        <dt class="col-5 text-muted">Класс</dt>
+        <dd class="col-7">{{ student.grade or '—' }}</dd>
+        <dt class="col-5 text-muted">Школа</dt>
+        <dd class="col-7">{{ student.school or '—' }}</dd>
+        <dt class="col-5 text-muted">Группа</dt>
+        <dd class="col-7">
+          <span class="badge {% if student.group == 'A' %}bg-primary{% else %}bg-secondary{% endif %}">
+            {{ student.group }}
+          </span>
+        </dd>
+        <dt class="col-5 text-muted">Текущая тема</dt>
+        <dd class="col-7">
+          {% if student.current_topic_id %}
+            {% for t in topics %}
+              {% if t.id == student.current_topic_id %}
+                <span class="badge bg-info text-dark">{{ t.name }}</span>
+              {% endif %}
+            {% endfor %}
+          {% else %}
+            <span class="text-muted">Автовыбор</span>
+          {% endif %}
+        </dd>
+        <dt class="col-5 text-muted">Хеш</dt>
+        <dd class="col-7 font-monospace small">{{ student.anon_hash[:16] }}…</dd>
+      </dl>
+      <hr>
+      <a href="/ui/generate/{{ student.id }}" class="btn btn-success btn-sm w-100">
+        <i class="bi bi-lightning"></i> Подобрать задачи
+      </a>
+    </div>
+
+    <!-- Редактировать профиль -->
+    <div class="card p-3">
+      <h6 class="mb-3"><i class="bi bi-pencil"></i> Редактировать</h6>
+      <form method="post" action="/ui/students/{{ student.id }}/update">
+        <div class="mb-2">
+          <input type="text" name="first_name" class="form-control form-control-sm"
+                 placeholder="Имя" value="{{ student.first_name or '' }}">
+        </div>
+        <div class="mb-2">
+          <input type="text" name="last_name" class="form-control form-control-sm"
+                 placeholder="Фамилия" value="{{ student.last_name or '' }}">
+        </div>
+        <div class="mb-2">
+          <select name="grade" class="form-select form-select-sm">
+            <option value="">Класс</option>
+            <option value="7" {% if student.grade==7 %}selected{% endif %}>7</option>
+            <option value="8" {% if student.grade==8 %}selected{% endif %}>8</option>
+            <option value="9" {% if student.grade==9 %}selected{% endif %}>9</option>
+          </select>
+        </div>
+        <div class="mb-2">
+          <input type="text" name="school" class="form-control form-control-sm"
+                 placeholder="Школа" value="{{ student.school or '' }}">
+        </div>
+        <div class="mb-2">
+          <label class="form-label small text-muted mb-1">Текущая тема</label>
+          <select name="current_topic_id" class="form-select form-select-sm">
+            <option value="">— Автовыбор (по навыкам) —</option>
+            {% for topic in topics %}
+            <option value="{{ topic.id }}"
+              {% if student.current_topic_id == topic.id %}selected{% endif %}>
+              {{ topic.grade }}кл. {{ topic.name }}
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary btn-sm w-100">Сохранить</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Навыки -->
+  <div class="col-md-8">
+    <div class="card p-3 mb-3">
+      <h6 class="mb-3">
+        <i class="bi bi-bar-chart"></i> Вектор навыков
+        <span class="text-muted small fw-normal">— текущий vs начальный</span>
+      </h6>
+      {% if student.skills_vector %}
+        {% for skill, val in student.skills_vector.items() %}
+        <div class="mb-2">
+          <div class="d-flex justify-content-between small mb-1">
+            <span>{{ skill }}</span>
+            <span class="text-muted">
+              {{ (val * 100)|int }}%
+              {% if student.initial_skills_vector and skill in student.initial_skills_vector %}
+                {% set init = student.initial_skills_vector[skill] %}
+                {% set delta = ((val - init) * 100)|int %}
+                <span class="{% if delta > 0 %}text-success{% elif delta < 0 %}text-danger{% endif %}">
+                  ({% if delta > 0 %}+{% endif %}{{ delta }}%)
+                </span>
+              {% endif %}
+            </span>
+          </div>
+          <div class="progress" style="height:10px">
+            {% if student.initial_skills_vector and skill in student.initial_skills_vector %}
+            <div class="progress-bar bg-secondary opacity-50"
+                 style="width:{{ (student.initial_skills_vector[skill] * 100)|int }}%"
+                 title="Начальный: {{ (student.initial_skills_vector[skill] * 100)|int }}%"></div>
+            {% endif %}
+            <div class="progress-bar {% if val >= 0.8 %}bg-success{% elif val >= 0.5 %}bg-primary{% else %}bg-warning{% endif %}"
+                 style="width:{{ (val * 100)|int }}%"
+                 title="Текущий: {{ (val * 100)|int }}%"></div>
+          </div>
+        </div>
+        {% endfor %}
+
+        <!-- Ручная корректировка навыков -->
+        <hr>
+        <details>
+          <summary class="small text-muted cursor-pointer">Скорректировать навыки вручную</summary>
+          <form method="post" action="/ui/students/{{ student.id }}/skills" class="mt-2">
+            <textarea name="skills_json" class="form-control form-control-sm font-monospace mb-2" rows="4">{{ student.skills_vector | tojson(indent=2) }}</textarea>
+            <input type="text" name="reason" class="form-control form-control-sm mb-2"
+                   placeholder="Причина корректировки (необязательно)">
+            <button type="submit" class="btn btn-warning btn-sm">Обновить навыки</button>
+          </form>
+        </details>
+      {% else %}
+        <p class="text-muted small">Навыки не заданы.</p>
+      {% endif %}
+    </div>
+
+    <!-- История ответов -->
+    <div class="card p-3">
+      <h6 class="mb-3"><i class="bi bi-clock-history"></i> История ответов</h6>
+      {% if answers %}
+      <table class="table table-sm table-hover mb-0">
+        <thead class="table-light">
+          <tr><th>Задача</th><th>Ответ</th><th>Оценка ИИ</th><th>Δ mastery</th><th>Действие</th></tr>
+        </thead>
+        <tbody>
+          {% for a in answers %}
+          <tr>
+            <td class="text-muted small">#{{ a.task_id }}</td>
+            <td class="text-truncate" style="max-width:160px" title="{{ a.answer_text }}">
+              {{ a.answer_text[:35] }}
+            </td>
+            <td>
+              {# Показываем итоговую оценку: override имеет приоритет #}
+              {% set effective = a.teacher_override if a.teacher_override is not none else a.is_correct %}
+              {% if effective == true %}
+                <span class="badge bg-success">✓ Верно</span>
+              {% elif effective == false %}
+                <span class="badge bg-danger">✗ Неверно</span>
+              {% else %}
+                <span class="badge bg-secondary">—</span>
+              {% endif %}
+              {% if a.teacher_override is not none %}
+                <span class="badge bg-warning text-dark ms-1" title="Переопределено учителем">👨‍🏫</span>
+              {% endif %}
+            </td>
+            <td>
+              {% if a.mastery_delta is not none %}
+                <span class="{% if a.mastery_delta > 0 %}text-success{% else %}text-danger{% endif %}">
+                  {% if a.mastery_delta > 0 %}+{% endif %}{{ "%.3f"|format(a.mastery_delta) }}
+                </span>
+              {% else %}—{% endif %}
+            </td>
+            <td>
+              {# Кнопки переопределения учителем #}
+              <div class="d-flex gap-1">
+                <form method="post"
+                      action="/ui/students/{{ student.id }}/answers/{{ a.id }}/override"
+                      class="d-inline">
+                  <input type="hidden" name="is_correct" value="true">
+                  <button type="submit"
+                          class="btn btn-outline-success btn-sm py-0 px-1"
+                          title="Отметить как верный"
+                          {% if a.teacher_override == true %}disabled{% endif %}>✓</button>
+                </form>
+                <form method="post"
+                      action="/ui/students/{{ student.id }}/answers/{{ a.id }}/override"
+                      class="d-inline">
+                  <input type="hidden" name="is_correct" value="false">
+                  <button type="submit"
+                          class="btn btn-outline-danger btn-sm py-0 px-1"
+                          title="Отметить как неверный"
+                          {% if a.teacher_override == false %}disabled{% endif %}>✗</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+        <p class="text-muted small mb-0">Ответов пока нет.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

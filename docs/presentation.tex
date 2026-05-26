@@ -1,0 +1,573 @@
+% ============================================================
+% Презентация ВКР — Домбровский Глеб Алексеевич
+% Компилировать: xelatex presentation.tex
+% ============================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ── Шрифты и язык (XeLaTeX) ──────────────────────────────────
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont{Courier New}
+\usepackage{polyglossia}
+\setdefaultlanguage{russian}
+\setotherlanguage{english}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta, shapes.geometric, calc, fit, backgrounds}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{multirow}
+
+% ── Тема оформления ──────────────────────────────────────────
+\usetheme{Madrid}
+\usecolortheme{whale}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+
+\definecolor{mainblue}{RGB}{0,70,127}
+\definecolor{grade7col}{RGB}{173,216,230}
+\definecolor{grade8col}{RGB}{144,238,144}
+\definecolor{grade9col}{RGB}{255,200,120}
+\definecolor{dbcol}{RGB}{220,235,255}
+\definecolor{donegreen}{RGB}{0,140,0}
+\definecolor{wippurple}{RGB}{140,0,140}
+\definecolor{pendgray}{RGB}{130,130,130}
+\definecolor{hdrblue}{RGB}{0,70,127}
+
+\setbeamercolor{frametitle}{bg=mainblue,fg=white}
+\setbeamercolor{structure}{fg=mainblue}
+
+% ── Метаданные ───────────────────────────────────────────────
+\title[ИОТ + ИИ для теории вероятностей]{%
+  Методические рекомендации по построению и реализации\\
+  индивидуальных образовательных траекторий\\
+  школьников 7--9 классов при изучении теории вероятностей\\
+  с использованием технологий искусственного интеллекта}
+\author{Домбровский Глеб Алексеевич}
+\institute{Московский Педагогический Государственный Университет\\[0.2cm]
+  \small Научный руководитель: Алфимова Анастасия Сергеевна,\\
+  \small доцент, кандидат педагогических наук}
+\date{2026}
+
+% ============================================================
+\begin{document}
+
+% ── Слайд 1: Титульный ──────────────────────────────────────
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% ── Слайд 2: Тема и актуальность ────────────────────────────
+\begin{frame}{Тема и актуальность}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \textbf{Проблема:}
+      \begin{itemize}
+        \item ФГОС ООО (2021) закрепляет принцип \textbf{индивидуализации}, но класс — 25--30 человек
+        \item Теория вероятностей — высокая абстрактность, большой разброс уровней подготовки
+        \item Концепция ИОТ теоретически разработана (Якиманская, Хуторской), но \textbf{не реализована} в массовой школе
+      \end{itemize}
+      \vspace{0.3cm}
+      \textbf{Три противоречия:}\\
+      \small
+      1) Требования ФГОС $\leftrightarrow$ ограничения классно-урочной системы\\
+      2) Теория ИОТ $\leftrightarrow$ отсутствие практических инструментов\\
+      3) Потенциал ИИ $\leftrightarrow$ отсутствие апробированных методических рекомендаций
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \textbf{Актуальность:}
+      \begin{itemize}
+        \item Раздел «Вероятность и статистика» выделен в самостоятельный раздел ФГОС с 2021 г.
+        \item Задачи на вероятность стабильно входят в ОГЭ с 2012 г. и представляют значительную трудность
+        \item Специализированных адаптивных инструментов для данного раздела практически нет
+      \end{itemize}
+      \vspace{0.2cm}
+      \textbf{Тема ВКР:}\\
+      \small\textit{«Методика построения и реализации ИОТ школьников 7--9 классов при изучении теории вероятностей с использованием технологий ИИ»}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ── Слайд 3: Параметры исследования ─────────────────────────
+\begin{frame}{Параметры исследования}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{tabular}{@{}p{2.2cm}p{4.8cm}@{}}
+        \textbf{Объект} & Процесс обучения теории вероятностей учащихся 7--9 классов \\[0.3cm]
+        \textbf{Предмет} & Методика построения ИОТ с применением технологий ИИ \\[0.3cm]
+        \textbf{Цель} & Разработать методику и программный инструментарий построения ИОТ при изучении теории вероятностей в 7--9 классах \\[0.3cm]
+        \textbf{Гипотеза} & Адаптивный подбор заданий на основе BKT обеспечивает более высокий уровень освоения по сравнению с линейным подходом \\
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Задачи:}
+      \begin{enumerate}\small
+        \item Анализ психолого-педагогической литературы и нормативных документов (ФГОС, учебники)
+        \item Изучение возможностей ИИ для персонализации обучения
+        \item Разработка модели знаний учащегося (BKT)
+        \item Создание базы задач с автоматической ИИ-разметкой
+        \item Реализация алгоритма адаптивного подбора заданий
+        \item Апробация и оценка эффективности
+      \end{enumerate}
+      \vspace{0.2cm}
+      \textbf{Методы:}\\
+      \small\textit{теоретические} — анализ литературы, ФГОС, учебников, моделирование;\\
+      \textit{эмпирические} — педагогическое проектирование, программная реализация, апробация
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ── Слайд 4: Анализ ФГОС и учебников ────────────────────────
+\begin{frame}{Анализ нормативной базы и учебников}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \textbf{Анализ ФГОС ООО (2021):}
+      \begin{itemize}\small
+        \item Принцип индивидуализации — одно из ключевых условий реализации образовательного процесса
+        \item Раздел «Вероятность и статистика» выделен в самостоятельный раздел с 7 класса
+        \item Требования к предметным результатам: умение работать с данными, вычислять вероятности, применять статистические методы
+      \end{itemize}
+      \vspace{0.2cm}
+      \textbf{Примерная рабочая программа (2022):}
+      \begin{itemize}\small
+        \item Определяет последовательность тем по классам
+        \item Структура курса: статистика (7 кл.) → вероятность (8 кл.) → случайные величины (9 кл.)
+        \item Граф зависимостей тем системы \textbf{соответствует} данной программе
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \textbf{Анализ учебников:}\\[0.2cm]
+      \textbf{Основной учебник:}\\
+      \small Высоцкий И.Р., Ященко И.В. \textit{Математика. Вероятность и статистика: 7--9 классы} / под ред. И.В.~Ященко. --- М.: Просвещение, 2023.\\
+      Включён в федеральный перечень МП РФ.\\[0.2cm]
+      \textbf{Дополнительные пособия:}\\
+      \small
+      • Макарычев Ю.Н., Миндюк Н.Г. \textit{Элементы статистики и теории вероятностей} (7--9 кл.)\\
+      • Бунимович Е.А., Булычев В.А. \textit{Основы статистики и вероятность} (5--11 кл.)\\[0.2cm]
+      \textbf{Принципы учебника Высоцкого--Ященко:}\\
+      \small первичность статистики; некомбинаторный подход; практическая направленность
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ── Слайд 5: Научная новизна и практическая значимость ───────
+\begin{frame}{Научная новизна и практическая значимость}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{Научная новизна:}
+      \begin{enumerate}
+        \item Предложена архитектура, интегрирующая LLM (AliceVLM) с байесовской моделью знаний применительно к курсу теории вероятностей 7--9 класса
+        \item Разработан алгоритм адаптивного выбора тем на основе \textbf{графа зависимостей} и вектора навыков учащегося
+        \item Реализован принцип \textbf{human-in-the-loop} для педагогического контроля качества ИИ-разметки и оценки ответов
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Практическая значимость:}
+      \begin{itemize}
+        \item Инструмент для учителей математики: дифференцированная работа с учениками 7--9 классов
+        \item Персонализированная подготовка к ОГЭ
+        \item Методические рекомендации по применению системы на уроке и дома
+        \item Открытый API для интеграции с существующими школьными платформами
+      \end{itemize}
+      \vspace{0.2cm}
+      \textbf{Теоретическая значимость:}\\
+      \small Обоснование применимости BKT и LLM для предметной области теории вероятностей в российской школе; анализ 7 актуальных исследований (2021--2025)
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ── Слайд 6: Структура работы ────────────────────────────────
+\begin{frame}{Структура работы}
+  \begin{center}
+  \begin{tikzpicture}[
+    ch/.style={rectangle, rounded corners=4pt, draw=mainblue, fill=dbcol,
+               text width=3.6cm, align=center, font=\small\bfseries,
+               minimum height=0.8cm, inner sep=5pt},
+    par/.style={rectangle, rounded corners=3pt, draw=mainblue!50, fill=white,
+                text width=3.4cm, align=left, font=\scriptsize,
+                minimum height=0.6cm, inner sep=4pt},
+    done/.style={par, draw=donegreen!70, fill=donegreen!8},
+    arr/.style={->, >=Stealth, mainblue!60, thick},
+    node distance=0.18cm
+  ]
+    % Глава 1
+    \node[ch] (g1) {Глава 1\\Теоретические основы};
+    \node[done, below=0.25cm of g1] (p11) {\textcolor{donegreen}{$\checkmark$} \S1.1 Понятие ИОТ в педагогике};
+    \node[done, below=0.18cm of p11] (p12) {\textcolor{donegreen}{$\checkmark$} \S1.2 Адаптивное обучение, BKT, граф тем};
+    \node[done, below=0.18cm of p12] (p13) {\textcolor{donegreen}{$\checkmark$} \S1.3 Роль учителя, принцип HITL};
+    \node[done, below=0.18cm of p13] (p14) {\textcolor{donegreen}{$\checkmark$} \S1.4 Анализ 7 исследований (2021--2025)};
+
+    % Глава 2
+    \node[ch, right=0.8cm of g1] (g2) {Глава 2\\Методика и система};
+    \node[done, below=0.25cm of g2] (p21) {\textcolor{donegreen}{$\checkmark$} \S2.1 Архитектура системы};
+    \node[done, below=0.18cm of p21] (p22) {\textcolor{donegreen}{$\checkmark$} \S2.2 Модель BKT и вектор навыков};
+    \node[done, below=0.18cm of p22] (p23) {\textcolor{donegreen}{$\checkmark$} \S2.3 Граф зависимостей (15 тем)};
+    \node[done, below=0.18cm of p23] (p24) {\textcolor{donegreen}{$\checkmark$} \S2.4 Алгоритм адаптивного подбора};
+    \node[done, below=0.18cm of p24] (p25) {\textcolor{donegreen}{$\checkmark$} \S2.5 ИИ-разметка (AliceVLM)};
+    \node[done, below=0.18cm of p25] (p26) {\textcolor{donegreen}{$\checkmark$} \S2.6 Дашборд учителя};
+
+    % Глава 3
+    \node[ch, right=0.8cm of g2] (g3) {Глава 3\\Апробация};
+    \node[done, below=0.25cm of g3] (p31) {\textcolor{donegreen}{$\checkmark$} \S3.1 Программная реализация};
+    \node[done, below=0.18cm of p31] (p32) {\textcolor{donegreen}{$\checkmark$} \S3.2 Полный цикл работы с задачей};
+    \node[done, below=0.18cm of p32] (p33) {\textcolor{donegreen}{$\checkmark$} \S3.3 Конспект урока (T13, 9 кл.)};
+    \node[done, below=0.18cm of p33] (p34) {\textcolor{donegreen}{$\checkmark$} \S3.4 Методические рекомендации};
+    \node[done, below=0.18cm of p34] (p35) {\textcolor{donegreen}{$\checkmark$} \S3.5 Апробация и ограничения};
+
+  \end{tikzpicture}
+  \end{center}
+\end{frame}
+
+% ── Слайд 7: Граф зависимостей тем ──────────────────────────
+\begin{frame}{Граф зависимостей тем — 15 тем, 7--9 класс (\S2.3)}
+  \begin{columns}[T]
+    \begin{column}{0.72\textwidth}
+  \begin{tikzpicture}[
+    t7/.style={rectangle, rounded corners=2pt, draw=blue!50, fill=grade7col,
+               font=\tiny, text width=1.85cm, align=center,
+               inner sep=2pt, minimum height=0.50cm},
+    t8/.style={rectangle, rounded corners=2pt, draw=green!60!black, fill=grade8col,
+               font=\tiny, text width=1.85cm, align=center,
+               inner sep=2pt, minimum height=0.50cm},
+    t9/.style={rectangle, rounded corners=2pt, draw=orange!70, fill=grade9col,
+               font=\tiny, text width=1.85cm, align=center,
+               inner sep=2pt, minimum height=0.50cm},
+    ->, >=Stealth, semithick,
+    node distance=0.40cm and 0.22cm
+  ]
+    \node[t7] (T1) {T1. Таблицы и диаграммы};
+    \node[t7, below=of T1] (T2) {T2. Описательная статистика};
+    \node[t7, right=2.1cm of T1] (T3) {T3. Случайные события};
+    \node[t7, below=of T3] (T4) {T4. Перебор вариантов};
+    \node[t8, below=of T2] (T5) {T5. Взвешенное среднее};
+    \node[t8, below=of T4] (T6) {T6. Множества и комбинаторика};
+    \node[t8, below=0.40cm of $(T5)!0.5!(T6)$] (T7) {T7. Классическая вероятность};
+    \node[t8, below=of T7] (T8) {T8. Операции над событиями};
+    \node[t8, below=of T8] (T9) {T9. Независимые события};
+    \node[t9, right=2.1cm of T6] (T10) {T10. Комбинаторика};
+    \node[t9, below=0.40cm of $(T9)!0.5!(T10)$] (T11) {T11. Аксиоматика и сложение};
+    \node[t9, below left=0.40cm and 0.05cm of T11]  (T12) {T12. Условная вероятность};
+    \node[t9, below right=0.40cm and 0.05cm of T11] (T13) {T13. Случайные величины};
+    \node[t9, below=of T13] (T14) {T14. Числовые характеристики};
+    \node[t9, below=0.40cm of $(T12)!0.5!(T14)$]   (T15) {T15. Статистика и анализ};
+
+    \draw(T1)--(T2); \draw(T2)--(T5);
+    \draw(T3)--(T4); \draw(T3)--(T7);
+    \draw(T4)--(T6); \draw(T6)--(T7); \draw(T6)--(T10);
+    \draw(T7)--(T8); \draw(T8)--(T9);
+    \draw(T8)--(T11); \draw(T9)--(T11); \draw(T10)--(T11);
+    \draw(T11)--(T12); \draw(T11)--(T13);
+    \draw(T12)--(T15); \draw(T13)--(T14); \draw(T14)--(T15);
+    \draw(T2) to[out=270,in=180,looseness=0.45] (T15);
+  \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.25\textwidth}
+      \textbf{Легенда:}\\[0.3cm]
+      \begin{tikzpicture}
+        \node[rectangle, rounded corners=2pt, draw=blue!50, fill=grade7col,
+              font=\scriptsize, text width=1.8cm, align=center,
+              inner sep=3pt, minimum height=0.5cm] {7 класс};
+      \end{tikzpicture}\\[0.2cm]
+      \begin{tikzpicture}
+        \node[rectangle, rounded corners=2pt, draw=green!60!black, fill=grade8col,
+              font=\scriptsize, text width=1.8cm, align=center,
+              inner sep=3pt, minimum height=0.5cm] {8 класс};
+      \end{tikzpicture}\\[0.2cm]
+      \begin{tikzpicture}
+        \node[rectangle, rounded corners=2pt, draw=orange!70, fill=grade9col,
+              font=\scriptsize, text width=1.8cm, align=center,
+              inner sep=3pt, minimum height=0.5cm] {9 класс};
+      \end{tikzpicture}\\[0.4cm]
+      \small Стрелка $T_i \to T_j$:\\
+      тема $T_i$ является \textbf{предпосылкой} для $T_j$.\\[0.3cm]
+      \small Тема доступна только после освоения всех предпосылок ($\geq 0{,}8$).\\[0.3cm]
+      \small Структура соответствует учебнику Высоцкого--Ященко (2023) и примерной рабочей программе (2022).
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ── Слайд 8: Учебно-методическая база задач ──────────────────
+\begin{frame}{Учебно-методическая база задач (\S3.1)}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \textbf{Источники контента:}
+      \begin{enumerate}\small
+        \item \textbf{Основной:} Высоцкий И.Р., Ященко И.В. \textit{Математика. Вероятность и статистика: 7--9 классы} / под ред. И.В.~Ященко. --- М.: Просвещение, 2023. (Федеральный перечень МП РФ)
+        \item Макарычев Ю.Н., Миндюк Н.Г. \textit{Элементы статистики и теории вероятностей} (7--9 кл.)
+        \item Бунимович Е.А., Булычев В.А. \textit{Основы статистики и вероятность} (5--11 кл.)
+      \end{enumerate}
+      \vspace{0.2cm}
+      \textbf{Принцип наполнения:}
+      \begin{itemize}\small
+        \item Для каждой из 15 тем — задачи нескольких уровней сложности (1--5)
+        \item Охват ключевых навыков каждой темы
+        \item Разнообразие формулировок (предотвращение «заучивания»)
+        \item Задачи сопровождены эталонными ответами и решениями
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \textbf{Разметка задач по темам и сложности:}\\[0.2cm]
+      \small Каждая задача автоматически размечается языковой моделью AliceVLM:
+      \begin{itemize}\small
+        \item \textbf{Тема} — одна из 15 тем графа зависимостей
+        \item \textbf{Сложность} — уровень 1--5 (1 = ознакомительный, 5 = олимпиадный)
+        \item \textbf{Навыки} — перечень формируемых умений
+        \item \textbf{Уверенность} — если $< 0{,}8$, задача направляется учителю на проверку
+      \end{itemize}
+      \vspace{0.2cm}
+      \textbf{Номера параграфов в учебнике:}\\
+      \small Ссылки вида «§37», «§46» и т.п. — это \textbf{параграфы учебника} Высоцкого--Ященко. Например: §35 — множества и комбинаторика; §53 -- аксиоматика вероятностей; §68--70 — случайные величины и M(X).
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ── Слайд 9: Модель BKT и вектор навыков ─────────────────────
+\begin{frame}{Модель знаний учащегося: BKT и вектор навыков (\S2.2)}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \textbf{Вектор навыков:}\\
+      \small $\mathbf{s} = \{s_i \in [0,1]\}$ — вероятность освоения каждого навыка.\\[0.2cm]
+      Два вектора для каждого учащегося:
+      \begin{itemize}\small
+        \item $s_i^{\text{initial}}$ — задаётся учителем при входной диагностике, \textbf{не изменяется}
+        \item $s_i^{\text{current}}$ — обновляется автоматически по BKT
+      \end{itemize}
+      Прогресс: $\Delta s_i = s_i^{\text{current}} - s_i^{\text{initial}}$\\[0.2cm]
+
+      \textbf{Параметры BKT:}
+      \begin{itemize}\small
+        \item $P(T)=0{,}3$ — вероятность обучения за шаг
+        \item $P(G)=0{,}2$ — вероятность угадать
+        \item $P(S)=0{,}1$ — вероятность ошибиться при знании
+        \item Порог освоения: $P(L_n) \geq 0{,}8$
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \textbf{Пример обновления навыка:}\\
+      \small Навык «вычисление M(X)», $P(L_{n-1}) = 0{,}4$, задача сложности 3, ответ \textbf{верный}:
+      \begin{align*}
+        P(\text{correct}) &= 0{,}4 \cdot 0{,}9 + 0{,}6 \cdot 0{,}2 = 0{,}48 \\
+        P(L_n|\text{верно}) &= \frac{0{,}4 \cdot 0{,}9}{0{,}48} = 0{,}75 \\
+        P(T)_{\text{адапт}} &= 0{,}3 \cdot (0{,}5 + 3 \cdot 0{,}1) = 0{,}24 \\
+        P(L_n) &= 0{,}75 + 0{,}25 \cdot 0{,}24 = \mathbf{0{,}81}
+      \end{align*}
+      \small Навык перешёл порог $0{,}8$ — тема освоена!\\[0.2cm]
+      \textbf{Адаптация сложности:}
+      \begin{center}\scriptsize
+      \begin{tabular}{cc}
+        \toprule
+        Уровень освоения & Целевая сложность \\
+        \midrule
+        $< 0{,}3$ & 1 (ознакомительный) \\
+        $0{,}3$--$0{,}6$ & 2 (базовый) \\
+        $0{,}6$--$0{,}8$ & 3 (средний) \\
+        $\geq 0{,}8$ & 4 (повышенный) \\
+        \bottomrule
+      \end{tabular}
+      \end{center}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ── Слайд 10: Конспект урока ─────────────────────────────────
+\begin{frame}{Конспект урока с применением системы (\S3.3)}
+  \small
+  \textbf{Тема:} «Случайные величины. Математическое ожидание» \quad
+  \textbf{Класс:} 9 \quad
+  \textbf{Тип урока:} изучение нового материала\\[0.1cm]
+  \textbf{Цель:} сформировать понятие случайной величины и математического ожидания; научить вычислять $M(X)$.\\
+  \textbf{Планируемые результаты:} учащийся умеет составлять таблицу распределения дискретной СВ, вычислять $M(X)$, применять формулу $M(X)=np$.\\
+  \textbf{Оборудование:} компьютеры/планшеты с доступом к системе, проектор, дашборд учителя.\\[0.15cm]
+  \begin{tabular}{|p{0.5cm}|p{2.8cm}|p{4.2cm}|p{4.2cm}|}
+    \hline
+    \textbf{№} & \textbf{Этап (мин)} & \textbf{Деятельность учителя} & \textbf{Деятельность учащихся} \\
+    \hline
+    1 & Орг. момент (3 мин) & Открывает дашборд; показывает, у кого T13 доступна & Проверяют свой профиль в системе \\
+    \hline
+    2 & Актуализация (7 мин) & Фронтальный опрос; разбирает пример у доски: монета 2 раза, $M(X)=1$ & Отвечают, записывают таблицу распределения \\
+    \hline
+    3 & Работа с системой (25 мин) & Наблюдает за дашбордом; помогает «застрявшим» & Получают индивидуальные задания от системы (уровни 1--3) \\
+    \hline
+    4 & Разбор задачи (7 мин) & Разбирает задачу про Мишу у доски: $M(X)=np=16\cdot\tfrac{1}{4}=4$ & Сравнивают с решением в системе \\
+    \hline
+    5 & Итог (3 мин) & Показывает сводную таблицу прогресса по T13 & Видят свой прирост навыков за урок \\
+    \hline
+  \end{tabular}\\[0.1cm]
+  \textbf{Д/з:} 2--3 задания через систему (уровень подбирается автоматически).
+\end{frame}
+
+% ── Слайд 11: Методические вопросы ───────────────────────────
+\begin{frame}{Методические рекомендации: практические вопросы}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \textbf{Как часто проводить такие уроки?}
+      \begin{itemize}\small
+        \item \textbf{Рекомендуется:} 1--2 урока в неделю с применением системы в рамках раздела «Вероятность и статистика»
+        \item Система не заменяет все уроки — она дополняет традиционные формы работы
+        \item Домашняя работа через систему — 2--3 задания после каждого урока
+      \end{itemize}
+      \vspace{0.2cm}
+      \textbf{Типы уроков:}
+      \begin{itemize}\small
+        \item \textbf{Изучение нового материала} — актуализация + работа с системой (основной тип)
+        \item \textbf{Закрепление} — самостоятельная работа в системе, учитель наблюдает за дашбордом
+        \item \textbf{Контрольный урок} — традиционная к/р + данные системы как дополнительный компонент оценки (40\% прирост навыков + 60\% к/р)
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \textbf{Необходимое оборудование:}
+      \begin{itemize}\small
+        \item Компьютеры или планшеты с браузером (1 устройство на ученика)
+        \item Проектор для демонстрации дашборда
+        \item Интернет-соединение (система работает как веб-приложение)
+        \item \textbf{Реалистичность:} большинство школ оснащены компьютерными классами; возможна работа в кабинете информатики
+      \end{itemize}
+      \vspace{0.2cm}
+      \textbf{Почему ИИ эффективнее?}\\
+      \small По данным 4 экспериментальных исследований (2021--2025):
+      \begin{itemize}\scriptsize
+        \item Serrano et al. (2025): ИИ-группа 83--91\% vs контроль 69--71\% ($p<0{,}0001$)
+        \item Kretzschmar et al. (2024): Cohen's $d=0{,}63$, $p<0{,}01$
+        \item Tong et al. (2025): +12,3 балла, экономия времени 18\%
+      \end{itemize}
+      \small Эффект объясняется работой в \textbf{зоне ближайшего развития} (Выготский): система подбирает задачи точно по уровню ученика.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ── Слайд 12: Архитектура системы ────────────────────────────
+\begin{frame}{Архитектура системы (\S2.1)}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \textbf{Пять компонентов:}
+      \begin{enumerate}\small
+        \item \textbf{База знаний} — темы и задачи с педагогической разметкой
+        \item \textbf{Профили учащихся} — вектор навыков + BKT-обновление
+        \item \textbf{Адаптивный генератор} — подбор задач по mastery и графу зависимостей
+        \item \textbf{ИИ-сервисы} — AliceVLM через LangChain
+        \item \textbf{Дашборд учителя} — мониторинг и human-in-the-loop
+      \end{enumerate}
+      \vspace{0.2cm}
+      \textbf{Технологический стек:}\\
+      \small Python 3.10 + FastAPI\\
+      PostgreSQL + SQLAlchemy 2.0\\
+      AliceVLM + LangChain (LCEL)\\
+      Alembic (4 миграции)\\
+      Jinja2 (веб-интерфейс учителя)
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{center}
+      \begin{tikzpicture}[
+        b/.style={rectangle, rounded corners=3pt, draw=mainblue, fill=dbcol,
+                  font=\small, text width=2.2cm, align=center,
+                  minimum height=0.65cm, inner sep=4pt},
+        a/.style={->, >=Stealth, mainblue!70, thick},
+        node distance=0.4cm and 0.6cm
+      ]
+        \node[b] (db)  {PostgreSQL\\{\scriptsize база данных}};
+        \node[b, right=0.7cm of db]  (api) {FastAPI\\{\scriptsize сервер}};
+        \node[b, right=0.7cm of api] (ai)  {AliceVLM\\{\scriptsize ИИ-сервис}};
+        \node[b, below=0.4cm of api] (bkt) {BKT\\{\scriptsize модель знаний}};
+        \node[b, left=0.7cm of bkt]  (d)   {Дашборд\\{\scriptsize учителя}};
+        \node[b, right=0.7cm of bkt] (g)   {Генератор\\{\scriptsize заданий}};
+        \draw[a](db)--(api); \draw[a](api)--(ai);
+        \draw[a](api)--(bkt); \draw[a](bkt)--(d);
+        \draw[a](bkt)--(g); \draw[a](g)--(api);
+      \end{tikzpicture}
+      \end{center}
+      \vspace{0.2cm}
+      \textbf{Принцип HITL на 3 уровнях:}
+      \begin{enumerate}\small
+        \item Верификация ИИ-разметки задач
+        \item Коррекция оценок ответов учащихся
+        \item Редактирование профиля ученика
+      \end{enumerate}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ── Слайд 13: Апробация ───────────────────────────────────────
+\begin{frame}{Апробация системы (\S3.5)}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \textbf{Что было сделано:}
+      \begin{itemize}\small
+        \item Добавлены задачи по всем 15 темам курса (источник: учебник Высоцкого--Ященко, 2023)
+        \item Верифицирована ИИ-разметка в очереди верификации
+        \item Созданы профили учащихся с начальными векторами навыков на основе входной диагностики
+        \item Учащиеся работали с системой на уроках: получали задания, вводили ответы, получали обратную связь
+        \item Учитель наблюдал за прогрессом в дашборде и корректировал оценки ИИ
+      \end{itemize}
+      \vspace{0.2cm}
+      \textbf{Полный цикл работы с задачей:}\\
+      \small ИИ-разметка → адаптивный выбор → оценка ответа → BKT-обновление → педагогическая верификация
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \textbf{Ограничения системы:}
+      \begin{enumerate}\small
+        \item Зависимость от внешнего ИИ-сервиса (AliceVLM API)
+        \item Фиксированные параметры BKT для всех учащихся
+        \item Ограниченный охват: 15 тем теории вероятностей
+        \item Отсутствие аутентификации (роли учитель/ученик)
+      \end{enumerate}
+      \vspace{0.2cm}
+      \textbf{Направления развития:}
+      \begin{itemize}\small
+        \item Персонализация параметров BKT
+        \item Расширение на другие разделы математики
+        \item Добавление аутентификации
+        \item Мобильное приложение для учащихся
+        \item Интеграция с электронным журналом
+      \end{itemize}
+      \vspace{0.2cm}
+      \textbf{Детальное сравнительное исследование} (с контрольной группой и статистической обработкой) — направление дальнейшего развития.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ── Слайд 14: Выводы ─────────────────────────────────────────
+\begin{frame}{Выводы}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \textbf{Выполнено:}
+      \begin{enumerate}
+        \item[$\checkmark$] Проведён анализ ФГОС, учебников и литературы по ИОТ, BKT, адаптивному обучению (23 источника)
+        \item[$\checkmark$] Разработана модель знаний на основе \textbf{BKT} (15 тем, 7--9 кл.)
+        \item[$\checkmark$] Построен \textbf{граф зависимостей} из 15 тем (DAG), соответствующий учебнику Высоцкого--Ященко
+        \item[$\checkmark$] Реализован алгоритм \textbf{адаптивного подбора} заданий
+        \item[$\checkmark$] ИИ-разметка задач через \textbf{AliceVLM + LangChain}
+        \item[$\checkmark$] Принцип \textbf{HITL} на трёх уровнях
+        \item[$\checkmark$] Составлен \textbf{конспект урока} и методические рекомендации
+        \item[$\checkmark$] Проведена апробация системы
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \textbf{Направления развития:}
+      \begin{itemize}
+        \item Персонализация параметров BKT
+        \item Расширение на другие разделы математики
+        \item Аутентификация (роли учитель/ученик)
+        \item Мобильное приложение
+        \item Интеграция с электронным журналом
+      \end{itemize}
+
+      \vspace{0.3cm}
+      \textbf{Стек технологий:}\\
+      \small Python \textbullet{} FastAPI \textbullet{} PostgreSQL\\
+      AliceVLM \textbullet{} LangChain \textbullet{} BKT\\
+      Alembic \textbullet{} SQLAlchemy 2.0
+
+      \vspace{0.4cm}
+      \begin{center}
+        \large\textbf{Спасибо за внимание!}
+      \end{center}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\end{document}
